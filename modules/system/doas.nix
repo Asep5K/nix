@@ -1,3 +1,4 @@
+# Dead code.
 { inputs, ... }: {
   flake.nixosModules.security-doas =
     {
@@ -11,9 +12,9 @@
     in
     {
       security = {
-        sudo.enable = !hasDoas;
+        #sudo.enable = !hasDoas;
         doas = {
-          enable = lib.mkDefault true;
+          enable = lib.mkDefault false;
           extraRules = [
             {
               users = [ "iuno" ];
@@ -28,7 +29,12 @@
           mkdir -p $out/bin
           ln -s /run/wrappers/bin/doas $out/bin/sudo
         '')
-        inputs.doasedit.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+        # inputs.doasedit.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
+      environment = {
+        sessionVariables.SUDO_PROMPT = "Passwd!: ";
+        shellAliases.doas = "sudo";
+      };
     };
 }

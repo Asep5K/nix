@@ -8,7 +8,7 @@
     {
       services.displayManager = {
         ly = {
-          enable = false;
+          enable = lib.mkDefault true;
           settings = {
             allow_empty_password = false;
             animation = "dur_file";
@@ -27,8 +27,10 @@
             session_log = ".local/state/ly-session.log";
           };
         };
+
+        ## SDDM
         sddm = {
-          enable = true;
+          enable = false;
           wayland.enable = true;
           theme =
             let

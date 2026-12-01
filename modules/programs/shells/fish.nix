@@ -1,5 +1,5 @@
 {
-  flake.homeModules.fish = {pkgs, ...}: {
+  flake.homeModules.fish = { pkgs, ... }: {
     programs.fish = {
       enable = false;
       shellAliases = {

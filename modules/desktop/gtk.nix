@@ -23,6 +23,11 @@
             accent = "lavender";
           };
         };
+        # cursorTheme = {
+        #   name = "catppuccin-mocha-lavender-cursors";
+        #   package = pkgs.catppuccin-cursors.mochaLavender;
+        #   size = 16;
+        # };
       };
     };
 }

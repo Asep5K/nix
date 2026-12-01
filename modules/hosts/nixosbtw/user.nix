@@ -3,7 +3,6 @@
     {
       pkgs,
       pkgs-unstable,
-      config,
       ...
     }:
     {
@@ -23,7 +22,7 @@
           pkgs-unstable.kew # Music player
           playerctl # buat controll music
           # awww # wallpaper daemon
-          pkgs-unstable.yt-dlp # buat download bokep
+          yt-dlp # buat download bokep
           telegram-desktop # instant mess
           vesktop # alternarif discord
           brightnessctl # buat atur brightness
@@ -33,10 +32,10 @@
           pkgs-unstable.ffmpeg # buat compress video bokep
           file # iykyk
           exiftool # iykyk
-          bitwarden-desktop # manajeman password akun bokep
           flatpak # iykyk
           swayimg # buat liat foto
           rbw
+          pinentry-curses # rwb
           nitch
           #rifu
           imagemagick
@@ -50,24 +49,14 @@
           nerd-fonts.jetbrains-mono # JetBrainsMono
           maple-mono.NF # Maple Mono
           noto-fonts-color-emoji
-
+          monocraft
           # apaaja
           #  libva-utils
+          librewolf
         ];
       };
       programs = {
         zoxide.enable = true;
-        librewolf = {
-          # browser buat nonton bokep
-          enable = true;
-          settings = {
-            "privacy.sanitize.sanitizeOnShutdown" = false;
-            "browser.tabs.min_inactive_duration_before_unload" = 300000;
-            "browser.toolbars.bookmarks.visibility" = "never";
-            "browser.tabs.hoverPreview.showThumbnails" = false;
-            "sidebar.verticalTabs" = true;
-          };
-        };
       };
       fonts.fontconfig = {
         enable = true;

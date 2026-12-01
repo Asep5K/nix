@@ -15,7 +15,7 @@
           "8.8.8.8#dns.google"
         ];
         DNSOverTLS = true;
-        Domains = ["~."];
+        Domains = [ "~." ];
       };
     };
   };

@@ -17,8 +17,9 @@
         "fg+" = "#cdd6f4";
         prompt = "#cba6f7";
         "hl+" = "#f38ba8";
-        "selected-bg" = "#45475a";
+        selected-bg = "#45475a";
         border = "#313244";
+        label = "#CDD6F4";
       };
       defaultOptions = [
         "--prompt=' '"

@@ -9,17 +9,16 @@
         lsp.servers = [ "nixd" ];
       };
 
-    formatter.conform-nvim = {
-      enable = true;
-      presets.nixfmt.enable = true;
-       setupOpts.formatters_by_ft.nix = [ "nixfmt" ];
-    };
+      formatter.conform-nvim = {
+        enable = true;
+        presets.nixfmt.enable = true;
+        setupOpts.formatters_by_ft.nix = [ "nixfmt" ];
+      };
 
-    lsp = {
-      enable = true;
-      presets.nixd.enable = true;
+      lsp = {
+        enable = true;
+        presets.nixd.enable = true;
+      };
     };
   };
-};
 }
-

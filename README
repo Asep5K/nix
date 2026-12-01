@@ -23,29 +23,32 @@ them.
         inputs and the flake-parts wiring
 
     modules/hosts/nixosbtw/
-        host entrypoint: configuration.nix, hardware.nix, home.nix,
-        and the nixosConfigurations definition
+        everything specific to this laptop: default.nix (the
+        nixosConfigurations definition), configuration.nix, hardware.nix
+        (nixos-generate-config), acer-aspire-e1-471.nix, firmware.nix,
+        and user.nix
 
-    modules/core/
-        boot, filesystems, nix settings, zram
+    modules/system/
+        boot, filesystems, grub, nix settings, zram, doas
 
-    modules/hardware/
-        graphics and a minimal firmware set
-
-    modules/network/
+    modules/system/network/
         iwd, systemd-resolved
 
     modules/desktop/
-        niri extras, ly, mako, xdg, mpv, btop
+        ly/sddm, xfce4, hyprland, niri, gtk, cursor, xdg, rofi, mako
 
     modules/programs/
-        cli tools, shells, terminals, and the nvf editor config
+        cli tools, shells, terminals, media, dev, and the nvf editor
+        config under editor/
+
+    modules/themes/
+        shared palette
 
 Two nixpkgs inputs are in use: stable 26.05 as pkgs, and unstable as
 pkgs-unstable for the few packages that need it.
 
-Desktop: niri (Wayland), foot terminal, yazi, zsh.
-Editor: Neovim via nvf (modules/programs/nvf).
+Desktop: Xfce4 with ly as display manager, foot terminal, yazi, zsh.
+Editor: Neovim via nvf (modules/programs/editor).
 
 
 Building

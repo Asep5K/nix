@@ -1,3 +1,6 @@
+# Prefix "_" bikin file ini di-skip import-tree, jadi nggak ikut ke-build.
+# Opsi wayland.windowManager.niri belum ada di Home Manager 26.05; rename
+# ke default.nix begitu opsi-nya tersedia.
 {
   flake.homeModules.niri =
     {

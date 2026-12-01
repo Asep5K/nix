@@ -6,7 +6,6 @@
     nixpkgs-unstable.url = "github:NixOs/nixpkgs/nixos-unstable";
     import-tree.url = "github:vic/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    doasedit.url = "git+https://codeberg.org/Asep5K/doasedit";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
