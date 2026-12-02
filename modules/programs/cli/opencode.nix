@@ -1,8 +1,7 @@
 {
-  flake.homeModules.opencode = { pkgs-unstable, ... }: {
+  flake.homeModules.opencode = { ... }: {
     programs.opencode = {
       enable = true;
-      package = pkgs-unstable.opencode;
     };
   };
 }

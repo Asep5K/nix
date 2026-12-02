@@ -2,14 +2,12 @@
   flake.homeModules.yazi =
     {
       pkgs,
-      pkgs-unstable,
       lib,
       ...
     }:
     {
       programs.yazi = {
         enable = true;
-        package = pkgs-unstable.yazi;
         extraPackages = with pkgs; [
           _7zz
           exiftool
@@ -24,19 +22,19 @@
           wl-clipboard
         ];
         plugins = {
-          chmod.package = pkgs-unstable.yaziPlugins.chmod;
+          chmod.package = pkgs.yaziPlugins.chmod;
           git = {
-            package = pkgs-unstable.yaziPlugins.git;
+            package = pkgs.yaziPlugins.git;
             setup = true;
             settings.order = 1500;
           };
           full-border = {
-            package = pkgs-unstable.yaziPlugins.full-border;
+            package = pkgs.yaziPlugins.full-border;
             setup = true;
             settings.set = "rounded";
           };
           mime-ext = {
-            package = pkgs-unstable.yaziPlugins.mime-ext;
+            package = pkgs.yaziPlugins.mime-ext;
             setup = true;
             settings.fallback_file1 = lib.generators.mkLuaInline ''require("mime-ext.local"):setup({fallback_file1 = true})'';
           };

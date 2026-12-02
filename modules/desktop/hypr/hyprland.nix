@@ -1,7 +1,4 @@
 {
-  flake.nixosModules.hyprland = { pkgs-unstable, ... }: {
-    programs.hyprland = {
-      enable = false;
-    };
+  flake.nixosModules.hyprland = {
   };
 }

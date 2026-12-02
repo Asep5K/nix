@@ -2,7 +2,6 @@
   flake.homeModules.iuno =
     {
       pkgs,
-      pkgs-unstable,
       ...
     }:
     {
@@ -19,7 +18,7 @@
           fd # alternatif find
           wl-clipboard # clipboard juga
           eww # bar (foo bar)
-          pkgs-unstable.kew # Music player
+          kew # Music player
           playerctl # buat controll music
           # awww # wallpaper daemon
           yt-dlp # buat download bokep
@@ -29,7 +28,7 @@
           libnotify # buat ngirim notify
           chafa # Buat anuin gambar di terminal
           wf-recorder # Buat record layar pas nonton bokep
-          pkgs-unstable.ffmpeg # buat compress video bokep
+          ffmpeg # buat compress video bokep
           file # iykyk
           exiftool # iykyk
           flatpak # iykyk

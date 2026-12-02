@@ -3,7 +3,6 @@
     {
       lib,
       pkgs,
-      pkgs-unstable,
       config,
       ...
     }:
@@ -67,7 +66,7 @@
             }
           ))
         ];
-        scripts = with pkgs-unstable; [
+        scripts = with pkgs; [
           mpvScripts.builtins.autoload
           mpvScripts.sponsorblock-minimal
           mpvScripts.modernz
@@ -373,7 +372,7 @@
           };
       };
       xdg.configFile."mpv/fonts/modernz-icons.ttf".source =
-        "${pkgs-unstable.mpvScripts.modernz}/share/fonts/truetype/modernz-icons.ttf"; # font icon buat modernz
+        "${pkgs.mpvScripts.modernz}/share/fonts/truetype/modernz-icons.ttf"; # font icon buat modernz
     };
 }
 # vi: nowrap

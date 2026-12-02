@@ -1,7 +1,6 @@
 {
-  flake.homeModules.foot = { pkgs-unstable, ... }: {
+  flake.homeModules.foot = { pkgs, ... }: {
     programs.foot = {
-      package = pkgs-unstable.foot;
       enable = true;
       server.enable = true;
       settings = {
@@ -9,7 +8,7 @@
           font = "Maple Mono NF:size=10:fontfeatures=calt=1:fontfeatures=cv01=1:fontfeatures=ss01=1:fontfeatures=zero=1";
           dpi-aware = "yes";
           include = [
-            "${pkgs-unstable.foot.themes}/share/foot/themes/catppuccin-mocha"
+            "${pkgs.foot.themes}/share/foot/themes/catppuccin-mocha"
           ];
         };
         mouse = {

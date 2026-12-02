@@ -3,7 +3,6 @@
   flake.homeModules.rofi =
     {
       pkgs,
-      pkgs-unstable,
       config,
       lib,
       ...
@@ -17,11 +16,10 @@
         ];
       programs.rofi = {
         enable = true;
-        package = pkgs-unstable.rofi;
         plugins = [
           pkgs.rofi-emoji
         ];
-        extraConfig = {
+        settings = {
           show-icons = true;
           modes = [
             "window"
