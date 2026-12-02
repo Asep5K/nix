@@ -22,10 +22,6 @@
         shell = pkgs.zsh;
       };
 
-      programs.niri = {
-        enable = true;
-        useNautilus = false;
-      };
       environment.systemPackages = with pkgs; [
         wget
         git # lol

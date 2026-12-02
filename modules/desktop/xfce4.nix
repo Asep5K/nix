@@ -3,8 +3,8 @@
     { pkgs, ... }:
     {
       services.xserver = {
-        enable = true;
-        desktopManager.xfce.enable = true;
+        enable = false;
+        desktopManager.xfce.enable = false;
       };
       environment.xfce.excludePackages = with pkgs; [
         xfce4-weather-plugin
