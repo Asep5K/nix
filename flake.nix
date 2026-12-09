@@ -2,8 +2,8 @@
   description = "No description lol.";
 
   inputs = {
-    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.11";
-    import-tree.url = "github:vic/import-tree";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    import-tree.url = "github:denful/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -15,12 +15,17 @@
     };
   };
   outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+    inputs@{
+      flake-parts,
+      home-manager,
+      import-tree,
+      ...
+    }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
       imports = [
-        inputs.home-manager.flakeModules.home-manager
-        (inputs.import-tree ./modules)
+        home-manager.flakeModules.home-manager
+        (import-tree ./modules)
       ];
     };
 }

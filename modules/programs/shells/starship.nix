@@ -2,41 +2,326 @@
   flake.homeModules.starship = { lib, config, ... }: {
     programs.starship = {
       enable = true;
+      #configPath = "${config.xdg.configHome}/starship/starship.toml";
       settings = {
+        # https://github.com/brei0x/starship/blob/main/starship.toml
         add_newline = false;
         format = lib.concatStrings [
+          "[](gray)"
+          "$os"
+          "$username"
           "$directory"
+          "[](bg:green fg:blue)"
+          "$git_branch"
+          "$git_status"
+          "[](fg:green bg:yellow)"
+          "$c"
+          "$rust"
+          "$golang"
+          "$nodejs"
+          "$php"
+          "$java"
+          "$kotlin"
+          "$haskell"
+          "$python"
+          "$ruby"
+          "$dotnet"
+          "$swift"
+          "$scala"
+          "$dart"
+          "$lua"
+          "$rlang"
+          "$perl"
+          "$elixir"
+          "$julia"
+          "$terraform"
+          "$docker_context"
+          "[](fg:yellow bg:gray)"
+          "$hostname"
+          "[ ](fg:gray)"
+          "$cmd_duration"
+          "$fill"
+          "[ ](fg:gray)"
+          "$memory_usage"
+          "$time"
+          "[](blue)"
+          "$line_break"
           "$character"
         ];
-        character = {
-          format = "$symbol ";
-          success_symbol = "[ ](bold italic sapphire)";
-          error_symbol = "[ ](bold italic red)";
-          vimcmd_symbol = "[   ](italic dimmed mauve)";
-        };
-        directory = {
-          style = "yellow";
-          truncation_length = 1;
-          truncation_symbol = "../";
-        };
-        status = {
+
+        palette = "brei0x";
+
+        # A continuation prompt that displays two filled-in arrows
+        continuation_prompt = "[❯❯](bold fg:muted)";
+
+        os = {
+          format = "[$symbol]($style)";
+          style = "bg:gray fg:white";
           disabled = false;
-          symbol = " ✘";
+          symbols = {
+            Alpaquita = " ";
+            Alpine = " ";
+            AlmaLinux = " ";
+            Amazon = " ";
+            Android = " ";
+            Arch = " ";
+            Artix = " ";
+            CentOS = " ";
+            Debian = " ";
+            DragonFly = " ";
+            Emscripten = " ";
+            EndeavourOS = " ";
+            Fedora = " ";
+            FreeBSD = " ";
+            Garuda = "󰛓 ";
+            Gentoo = " ";
+            HardenedBSD = "󰞌 ";
+            Illumos = "󰈸 ";
+            Kali = " ";
+            Linux = " ";
+            Mabox = " ";
+            Macos = " ";
+            Manjaro = " ";
+            Mariner = " ";
+            MidnightBSD = " ";
+            Mint = " ";
+            NetBSD = " ";
+            NixOS = " ";
+            OpenBSD = "󰈺 ";
+            openSUSE = " ";
+            OracleLinux = "󰌷 ";
+            Pop = " ";
+            Raspbian = " ";
+            Redhat = " ";
+            RedHatEnterprise = " ";
+            RockyLinux = " ";
+            Redox = "󰀘 ";
+            Solus = "󰠳 ";
+            SUSE = " ";
+            Ubuntu = " ";
+            Unknown = " ";
+            Void = " ";
+            Windows = "󰍲 ";
+          };
         };
+
+        username = {
+          format = "[  $user ]($style)";
+          style_root = "bg:red fg:black bold";
+          style_user = "bg:white fg:black";
+          # show_always = true;
+        };
+
+        directory = {
+          truncation_length = 3;
+          truncation_symbol = "…/";
+          format = "[ $read_only]($read_only_style)[$path ]($style)";
+          style = "bg:blue fg:black";
+          read_only = " ";
+          read_only_style = "bg:blue fg:red";
+          substitutions = {
+            "~" = " ";
+            Developer = " 󰲋 ";
+            Documents = " 󰈙 ";
+            Downloads = "  ";
+            Music = "  ";
+            Pictures = "  ";
+          };
+        };
+
+        git_branch = {
+          format = "[ $symbol $branch ]($style)";
+          symbol = "";
+          style = "fg:black bg:green";
+        };
+
         git_status = {
-          format = "( [\\[$ahead_behind$stashed\\]]($style))";
-          style = "sky";
-          stashed = "≡";
-          ahead = "⇡\${count}";
-          behind = "⇣\${count}";
+          format = "[($all_status$ahead_behind )]($style)";
+          style = "fg:black bg:green";
+          ahead = "↑\${count}";
+          behind = "↓\${count}";
+          diverged = "↕↑\${ahead_count}↓\${behind_count}";
+          deleted = "";
         };
-        palettes = lib.mapAttrs' (
-          name: colors: lib.nameValuePair "catppuccin_${name}" colors
-        ) config.theme.palettes;
-        palette = "catppuccin_${config.theme.flavor}";
-        right_format = "$status$cmd_duration$git_branch$git_status";
-        continuation_prompt = "[▸▹ ](dimmed lavender)";
-        scan_timeout = 10;
+
+        c = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        rust = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        golang = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        nodejs = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        php = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        java = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        kotlin = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        haskell = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        python = {
+          format = "[ $symbol( $version)(\\(#$virtualenv\\)) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        ruby = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "󰫏";
+          style = "fg:black bg:yellow";
+        };
+
+        dotnet = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        swift = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        scala = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        dart = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        lua = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        rlang = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "󰟔";
+          style = "fg:black bg:yellow";
+        };
+
+        perl = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        elixir = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        julia = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        terraform = {
+          format = "[ $symbol( $version) ]($style)";
+          symbol = "󱁢";
+          style = "fg:black bg:yellow";
+        };
+
+        docker_context = {
+          format = "[ $symbol ($context) ]($style)";
+          symbol = "";
+          style = "fg:black bg:yellow";
+        };
+
+        hostname = {
+          format = "[  $hostname]($style)";
+          ssh_only = true;
+          trim_at = ".";
+          style = "fg:white bg:gray";
+        };
+
+        cmd_duration = {
+          format = " in $duration ";
+          show_notifications = true;
+          min_time_to_notify = 600000;
+        };
+
+        fill = {
+          style = "fg:muted";
+          symbol = "-";
+        };
+
+        character = {
+          success_symbol = "[ ](bold fg:muted)";
+          error_symbol = "[ ](bold fg:red)";
+          vimcmd_symbol = "[ ](bold fg:blue)";
+          vimcmd_replace_one_symbol = "[ ](bold fg:yellow)";
+          vimcmd_replace_symbol = "[ ](bold fg:yellow)";
+          vimcmd_visual_symbol = "[ ](bold fg:yellow)";
+        };
+
+        memory_usage = {
+          format = "[ \${ram_pct} ]($style)";
+          style = "fg:white bg:gray";
+          threshold = -1;
+          disabled = false;
+        };
+
+        time = {
+          format = "[  $time]($style)";
+          style = "fg:black bg:blue";
+          # time_format = "%I:%M %p";
+          time_format = "%R";
+          disabled = false;
+        };
+
+        palettes.brei0x = {
+          blue = "#4668a6"; # Navy blue (directory, time, vim normal mode)
+          green = "#4E9A06"; # Tango green (git branch and status)
+          yellow = "#C4A000"; # Tango gold (languages, Terraform, Docker, vim replace/visual modes)
+          red = "#A63D40"; # Soft crimson (root user, read-only, error prompt)
+          gray = "#3e4451"; # Dark gray (OS icon, hostname, memory usage)
+          muted = "#5c6370"; # Muted gray (fill line, success and continuation prompts)
+          white = "#abb2bf"; # Off-white (text on gray backgrounds, user segment)
+          black = "#282c34"; # Charcoal (text on colored backgrounds)
+        };
       };
     };
   };

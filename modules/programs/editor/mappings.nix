@@ -8,11 +8,11 @@
       #     action = ":";
       #     desc = "CMD enter command mode";
       # }
-      {
-        key = "jk";
-        mode = [ "i" ];
-        action = "<ESC>";
-      }
+      # {
+      #   key = "jk";
+      #   mode = [ "i" ];
+      #   action = "<ESC>";
+      # }
       {
         mode = "i";
         key = "<C-h>";

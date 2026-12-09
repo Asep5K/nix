@@ -23,6 +23,11 @@
             accent = "lavender";
           };
         };
+        font = {
+          name = "Iosevka Nerd Font";
+          size = 10;
+          package = pkgs.nerd-fonts.iosevka;
+        };
         # cursorTheme = {
         #   name = "catppuccin-mocha-lavender-cursors";
         #   package = pkgs.catppuccin-cursors.mochaLavender;

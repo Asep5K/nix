@@ -5,7 +5,7 @@
       server.enable = true;
       settings = {
         main = {
-          font = "Maple Mono NF:size=10:fontfeatures=calt=1:fontfeatures=cv01=1:fontfeatures=ss01=1:fontfeatures=zero=1";
+          font = "Iosevka Nerd Font:size=10,Maple Mono NF:size=10:fontfeatures=calt=1:fontfeatures=cv01=1:fontfeatures=ss01=1:fontfeatures=zero=1";
           dpi-aware = "yes";
           include = [
             "${pkgs.foot.themes}/share/foot/themes/catppuccin-mocha"

@@ -6,22 +6,13 @@
     }:
     {
       home = {
-        sessionVariables = {
-          MOZ_ENABLE_WAYLAND = 1;
-          QT_WAYLAND_DISABLE_WINDOWDECORATION = 1;
-        };
-        username = "iuno"; # my bini LoL
-        homeDirectory = "/home/iuno";
+        username = "iuno"; # my bini LoL homeDirectory = "/home/iuno";
         stateVersion = "26.05";
         packages = with pkgs; [
-          ripgrep # alternatif grep
-          fd # alternatif find
           wl-clipboard # clipboard juga
           eww # bar (foo bar)
           kew # Music player
-          playerctl # buat controll music
           # awww # wallpaper daemon
-          yt-dlp # buat download bokep
           telegram-desktop # instant mess
           vesktop # alternarif discord
           brightnessctl # buat atur brightness
@@ -42,16 +33,16 @@
           # esesha
           sshfs
 
-          xwayland-satellite # dependensi niri
-
           # font
           nerd-fonts.jetbrains-mono # JetBrainsMono
           maple-mono.NF # Maple Mono
           noto-fonts-color-emoji
           monocraft
+          nerd-fonts.iosevka
           # apaaja
           #  libva-utils
           librewolf
+          temurin-jre-bin
         ];
       };
       programs = {

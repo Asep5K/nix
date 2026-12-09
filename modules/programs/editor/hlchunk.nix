@@ -9,7 +9,7 @@
         hlchunk = {
           package = pkgs.vimUtils.buildVimPlugin {
             pname = "hlchunk";
-            version = "1.3.0";
+            version = "4ddc056";
             src = pkgs.fetchFromGitHub {
               owner = "shellRaining";
               repo = "hlchunk.nvim";
