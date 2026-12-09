@@ -7,6 +7,7 @@
       playerctl # buat controll music
       yt-dlp # buat download bokep
       rustlings
+      rclone
     ];
   };
 }
