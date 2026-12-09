@@ -3,7 +3,7 @@
     programs.aria2 = {
       enable = true;
       settings = {
-        dir = "${config.xdg.userDirs.Downloads}/aria2";
+        dir = "${config.xdg.userDirs.download}/aria2";
         max-download-limit = "100K";
         max-upload-limit = "20K";
         max-connection-per-server = 5;
@@ -13,7 +13,10 @@
         disk-cache = "32M";
         http-accept-gzip = true;
         auto-file-renaming = true;
-        save-session = "${config.xdg.cacheHome}/aria2";
+
+        save-session = "${config.xdg.stateHome}/aria2";
+        save-session-interval = 60;
+        max-concurrent-downloads = 5;
       };
     };
   };
