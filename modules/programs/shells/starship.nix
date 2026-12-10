@@ -1,5 +1,5 @@
 {
-  flake.homeModules.starship = { lib, config, ... }: {
+  flake.homeModules.starship = { lib, ... }: {
     programs.starship = {
       enable = true;
       #configPath = "${config.xdg.configHome}/starship/starship.toml";
@@ -126,6 +126,11 @@
             Downloads = "  ";
             Music = "  ";
             Pictures = "  ";
+            repos = " 󰳐 ";
+            github = "  ";
+            codeberg = "  ";
+            gitlab = "  ";
+            nixos = "  ";
           };
         };
 

@@ -1,3 +1,4 @@
+{ self, ... }:
 {
   flake.homeModules.iuno =
     {
@@ -5,8 +6,13 @@
       ...
     }:
     {
+      # home-manager.users.iuno.imports = with self.homeModules; [
+      #   zsh
+      #   cli
+      # ];
       home = {
-        username = "iuno"; # my bini LoL homeDirectory = "/home/iuno";
+        username = "iuno"; # my bini LoL
+        homeDirectory = "/home/iuno";
         stateVersion = "26.05";
         packages = with pkgs; [
           wl-clipboard # clipboard juga

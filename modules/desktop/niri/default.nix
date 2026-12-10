@@ -1,11 +1,21 @@
 # Ok aku malas bikin configurasi niri disini soalnya ribet!
 {
-  flake.nixosModules.niri = {
-    programs.niri = {
-      enable = true;
-      useNautilus = false;
+  flake.nixosModules.niri =
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
+    {
+      programs.niri = {
+        enable = true;
+        useNautilus = false;
+      };
+      environment.systemPackages = lib.mkIf config.programs.niri.enable [
+        pkgs.xwayland-satellite
+      ];
     };
-  };
   flake.homeModules.niri =
     {
       pkgs,

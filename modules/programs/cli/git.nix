@@ -35,6 +35,8 @@
             cim = "commit -m";
             hide = "!git update-index --skip-worktree";
             unhide = "!git update-index --no-skip-worktree";
+            lsf = "ls-files";
+            lsr = "ls-remote";
           };
           color = {
             ui = "auto";

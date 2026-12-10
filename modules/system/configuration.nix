@@ -5,9 +5,6 @@
       ...
     }:
     {
-
-      networking.hostName = "nixosbtw"; # Define your hostname.
-
       time.timeZone = "Asia/Jakarta";
 
       users.users.iuno = {

@@ -12,7 +12,8 @@
         config = {
           cache = "yes";
           vo = "gpu-next";
-          gpu-context = "x11egl";
+          gpu-context = "auto";
+          gpu-api = "opengl";
           hwdec = "h264-vaapi";
           profile = "fast";
           icc-profile-auto = "no";
