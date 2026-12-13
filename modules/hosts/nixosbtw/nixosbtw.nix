@@ -18,6 +18,7 @@ in
     { pkgs, ... }:
     {
       imports = with self.nixosModules; [
+        fonts
         btop
         hyprlock
         security-doas

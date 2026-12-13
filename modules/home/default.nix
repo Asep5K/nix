@@ -12,6 +12,12 @@
       users.iuno.imports = builtins.attrValues self.homeModules;
       sharedModules = [
         inputs.nvf.homeModules.default
+        {
+          home = {
+            stateVersion = "26.05";
+            preferXdgDirectories = true;
+          };
+        }
       ];
     };
   };

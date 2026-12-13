@@ -1,4 +1,4 @@
-{ self, ... }:
+# { self, ... }:
 {
   flake.homeModules.iuno =
     {
@@ -13,7 +13,6 @@
       home = {
         username = "iuno"; # my bini LoL
         homeDirectory = "/home/iuno";
-        stateVersion = "26.05";
         packages = with pkgs; [
           wl-clipboard # clipboard juga
           eww # bar (foo bar)
@@ -21,13 +20,9 @@
           # awww # wallpaper daemon
           telegram-desktop # instant mess
           vesktop # alternarif discord
-          brightnessctl # buat atur brightness
           libnotify # buat ngirim notify
-          chafa # Buat anuin gambar di terminal
           wf-recorder # Buat record layar pas nonton bokep
           ffmpeg # buat compress video bokep
-          file # iykyk
-          exiftool # iykyk
           flatpak # iykyk
           swayimg # buat liat foto
           rbw
@@ -39,12 +34,6 @@
           # esesha
           sshfs
 
-          # font
-          nerd-fonts.jetbrains-mono # JetBrainsMono
-          maple-mono.NF # Maple Mono
-          noto-fonts-color-emoji
-          monocraft
-          nerd-fonts.iosevka
           # apaaja
           #  libva-utils
           librewolf
@@ -53,30 +42,6 @@
       };
       programs = {
         zoxide.enable = true;
-      };
-      fonts.fontconfig = {
-        enable = true;
-        hinting = "full";
-        defaultFonts = {
-          serif = [
-            "Noto Serif"
-            "Liberation Serif"
-            "Noto Serif CJK JP"
-          ];
-          sansSerif = [
-            "Noto Sans"
-            "Liberation Sans"
-            "Noto Sans CJK JP"
-          ];
-          monospace = [
-            "JetBrains Mono NF"
-            "Noto Sans Mono"
-            "Noto Sans Mono CJK JP"
-          ];
-          emoji = [
-            "Noto Color Emoji"
-          ];
-        };
       };
       services = {
         awww.enable = true;

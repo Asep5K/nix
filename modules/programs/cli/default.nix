@@ -8,6 +8,10 @@
       yt-dlp # buat download bokep
       rustlings
       rclone
+      chafa # Buat anuin gambar di terminal
+      brightnessctl # buat atur brightness
+      file # iykyk
+      exiftool # iykyk
     ];
   };
 }
