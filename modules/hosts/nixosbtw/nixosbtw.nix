@@ -11,6 +11,9 @@ in
     inherit system;
     modules = [
       self.nixosModules.nixosbtw
+      {
+        networking.hostName = "nixosbtw"; # Define your hostname.
+      }
     ];
   };
 
@@ -37,7 +40,7 @@ in
         zsh
       ];
 
-      networking.hostName = "nixosbtw"; # Define your hostname.
+      services.flatpak.enable = true;
 
       boot = {
         initrd.kernelModules = [ "i915" ];

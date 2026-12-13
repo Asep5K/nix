@@ -23,7 +23,6 @@
           libnotify # buat ngirim notify
           wf-recorder # Buat record layar pas nonton bokep
           ffmpeg # buat compress video bokep
-          flatpak # iykyk
           swayimg # buat liat foto
           rbw
           pinentry-curses # rwb
