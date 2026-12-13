@@ -37,6 +37,11 @@
             unhide = "!git update-index --no-skip-worktree";
             lsf = "ls-files";
             lsr = "ls-remote";
+            who = "shortlog -sn --no-merges";
+            undo = "reset --soft HEAD~1";
+            unstage = "unstage = reset HEAD --";
+            lg = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit";
+            pff = "push --force-with-lease";
           };
           color = {
             ui = "auto";
