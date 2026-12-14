@@ -21,23 +21,22 @@ in
     { pkgs, ... }:
     {
       imports = with self.nixosModules; [
-        audio
-        fonts
-        btop
-        hyprlock
-        security-doas
-        displayManager
-        niri
-        home-manager
+        acer-fileSystems
         acer-firmware
         acer-hardware
-        acer-fileSystems
-        zramSwap
-        nix
+        audio
         boot
+        btop
         configuration
+        displayManager
+        fonts
+        home-manager
+        neovim
         networking
-        systemd-resolved
+        niri
+        nix
+        security-doas
+        zramSwap
         zsh
       ];
 

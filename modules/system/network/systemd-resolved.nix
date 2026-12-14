@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.systemd-resolved = {
+  flake.nixosModules.networking = {
     services.resolved = {
       enable = true;
       settings.Resolve = {
