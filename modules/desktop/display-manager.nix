@@ -3,12 +3,13 @@
     {
       lib,
       pkgs,
+      config,
       ...
     }:
     {
       services.displayManager = {
         ly = {
-          enable = lib.mkDefault true;
+          enable = true;
           settings = {
             allow_empty_password = false;
             animation = "dur_file";
@@ -21,9 +22,7 @@
             );
             vi_mode = true;
             full_color = true;
-            bigclock = true;
             bigclock_12_hr = true;
-            tty = lib.mkForce 7;
             session_log = ".local/state/ly-session.log";
           };
         };
@@ -31,21 +30,31 @@
         ## SDDM
         sddm = {
           enable = false;
-          wayland.enable = true;
-          theme =
-            let
+          wayland = {
+            # compositor = "kwin";
+            enable = true;
+          };
+          theme = "${
+            pkgs.catppuccin-sddm.override {
               accent = "lavender";
               flavor = "mocha";
-              sddmTheme = pkgs.catppuccin-sddm.override {
-                inherit accent flavor;
-                font = " Maple Mono NF";
-                userIcon = true;
-                loginBackground = true;
-              };
-            in
-            "${sddmTheme}/share/sddm/themes/catppuccin-${flavor}-${accent}";
+              font = " Maple Mono NF";
+              userIcon = true;
+              loginBackground = true;
+            }
+          }/share/sddm/themes/catppuccin-mocha-lavender";
+          settings = {
+            Theme = {
+              EnableAvatars = true;
+              CursorTheme = "catppuccin-mocha-lavender-cursors";
+              CursorSize = 16;
+            };
+          };
         };
       };
+      environment.systemPackages = lib.mkIf config.services.displayManager.sddm.enable [
+        pkgs.catppuccin-cursors.mochaLavender
+      ];
     };
 }
 # vi: nowrap
