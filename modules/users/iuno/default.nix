@@ -1,10 +1,52 @@
 {
+  self,
+  ...
+}:
+{
   flake.homeModules.iuno =
     {
       pkgs,
       ...
     }:
     {
+      imports = with self.homeModules; [
+        alacritty
+        aria2
+        bat
+        catppuccin
+        cava
+        cli
+        dev
+        eza
+        fastfetch
+        fish
+        foot
+        fzf
+        git
+        gpg
+        gtk
+        hypridle
+        hyprland
+        hyprlock
+        jq
+        less
+        mako
+        momoisay
+        mpv
+        niri
+        niri-binds
+        nvf
+        opencode
+        pointer-cursor
+        rofi
+        starship
+        tmux
+        xdg
+        yazi
+        yt-dlp
+        zsh
+      ];
+
       home = {
         username = "iuno"; # my bini LoL
         homeDirectory = "/home/iuno";

@@ -16,26 +16,35 @@ Layout
 The flake uses the dendritic pattern: flake-parts plus import-tree.
 Every .nix file under modules/ is imported automatically, so a module
 is not added to an import list.  It exposes a flake.nixosModules.* or
-flake.homeModules.* attribute, and the host definition picks up all of
-them.
+flake.homeModules.* attribute.  Being imported does not mean enabled:
+the host lists the system modules it wants, and each user lists the
+home modules it wants.  Most home modules define the same attribute
+(flake.homeModules.nvf) and flake-parts merges them into one module.
 
     flake.nix
         inputs and the flake-parts wiring
 
     modules/hosts/nixosbtw/
-        everything specific to this laptop: default.nix (the
-        nixosConfigurations definition), configuration.nix, hardware.nix
-        (nixos-generate-config), acer-aspire-e1-471.nix, firmware.nix,
-        and user.nix
+        everything specific to this laptop: nixosbtw.nix (the
+        nixosConfigurations definition and the system module list),
+        hardware.nix (nixos-generate-config), filesystems.nix,
+        firmware.nix
+
+    modules/users/iuno/
+        one file per user: identity, packages, and the list of home
+        modules that user imports
+
+    modules/home/
+        home-manager plumbing: shared modules and stateVersion
 
     modules/system/
-        boot, filesystems, grub, nix settings, zram, doas
+        boot, nix settings, zram, audio, doas
 
     modules/system/network/
-        iwd, systemd-resolved
+        iwd and systemd-resolved; both feed flake.nixosModules.networking
 
     modules/desktop/
-        ly/sddm, xfce4, hyprland, niri, gtk, cursor, xdg, rofi, mako
+        ly, hyprland, niri, gtk, cursor, xdg, rofi, mako
 
     modules/programs/
         cli tools, shells, terminals, media, dev, and the nvf editor
@@ -44,10 +53,9 @@ them.
     modules/themes/
         shared palette
 
-Two nixpkgs inputs are in use: stable 26.05 as pkgs, and unstable as
-pkgs-unstable for the few packages that need it.
+One nixpkgs input is in use: 26.11.
 
-Desktop: Xfce4 with ly as display manager, foot terminal, yazi, zsh.
+Desktop: niri with ly as display manager, foot terminal, yazi, zsh.
 Editor: Neovim via nvf (modules/programs/editor).
 
 
@@ -60,7 +68,7 @@ Building
 
 Flakes only read files tracked by git, so new files must be added
 before building.  Run "build" first; it changes nothing on the system.
-In zsh and fish, doas is aliased to sudo.
+doas is enabled system wide, and sudo is provided by doas-sudo-shim.
 
 
 Updating

@@ -9,7 +9,7 @@
       useGlobalPkgs = true;
       useUserPackages = true;
       backupFileExtension = "backup";
-      users.iuno.imports = builtins.attrValues self.homeModules;
+      users.iuno.imports = [ self.homeModules.iuno ];
       sharedModules = [
         inputs.nvf.homeModules.default
         {
