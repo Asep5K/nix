@@ -1,5 +1,5 @@
 # Dead code.
-{ inputs, ... }: {
+{
   flake.nixosModules.security-doas =
     {
       pkgs,
@@ -12,9 +12,10 @@
     in
     {
       security = {
-        #sudo.enable = !hasDoas;
+        sudo.enable = !hasDoas;
+        # sudo-rs.enable = true;
         doas = {
-          enable = lib.mkDefault false;
+          enable = lib.mkDefault true;
           extraRules = [
             {
               users = [ "iuno" ];
@@ -24,17 +25,20 @@
           ];
         };
       };
-      environment.systemPackages = lib.mkIf hasDoas [
-        (pkgs.runCommand "doas-as-sudo" { } ''
-          mkdir -p $out/bin
-          ln -s /run/wrappers/bin/doas $out/bin/sudo
-        '')
-
-        # inputs.doasedit.packages.${pkgs.stdenv.hostPlatform.system}.default
+      environment = lib.mkMerge [
+        (lib.mkIf (!hasDoas) {
+          sessionVariables.SUDO_PROMPT = "Passwd!: ";
+          shellAliases.doas = "sudo";
+        })
+        (lib.mkIf hasDoas {
+          systemPackages = with pkgs; [
+            # (runCommand "doas-as-sudo" { } ''
+            #   mkdir -p $out/bin
+            #   ln -s /run/wrappers/bin/doas $out/bin/sudo
+            # '')
+            doas-sudo-shim
+          ];
+        })
       ];
-      environment = {
-        sessionVariables.SUDO_PROMPT = "Passwd!: ";
-        shellAliases.doas = "sudo";
-      };
     };
 }
