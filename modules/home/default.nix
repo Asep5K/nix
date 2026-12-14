@@ -1,6 +1,6 @@
 { self, inputs, ... }:
 {
-  flake.nixosModules.home-manager = {
+  flake.nixosModules.home-manager = { pkgs, ... }: {
     imports = [
       inputs.home-manager.nixosModules.home-manager
     ];
@@ -16,6 +16,7 @@
           home = {
             stateVersion = "26.05";
             preferXdgDirectories = true;
+            packages = with pkgs; [ procps-ng ];
           };
         }
       ];
