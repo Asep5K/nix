@@ -8,7 +8,6 @@
         initialPassword = "changeme";
         extraGroups = [
           "audio"
-          "networkmanager"
           "render"
           "video"
         ];

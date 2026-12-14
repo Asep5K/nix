@@ -10,7 +10,7 @@
       };
     };
   };
-  flake.homeModules.nvf = { pkgs, ... }: {
+  flake.homeModules.nvf = { pkgs, lib, ... }: {
     programs.nvf = {
       enable = true;
 
@@ -21,14 +21,18 @@
           treesitter.enable = true;
           extraPackages = with pkgs; [
             tree-sitter
-            wl-clipboard
             ripgrep
             fzf
           ];
           undoFile.enable = true;
           clipboard = {
             enable = true;
-            providers.wl-copy.enable = true;
+            # wl-copy cuma default; sesi X11 bisa matiin ini dan pakai
+            # xclip/xsel dengan definisi prioritas normal.
+            providers = {
+              wl-copy.enable = lib.mkDefault true;
+              xclip.enable = lib.mkDefault false;
+            };
             registers = "unnamedplus";
           };
           # theme
