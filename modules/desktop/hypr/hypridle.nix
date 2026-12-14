@@ -14,10 +14,10 @@
             on-timeout = "brightnessctl -s set 5";
             on-resume = "brightnessctl -r";
           }
-          {
-            timeout = 660;
-            on-timeout = "loginctl lock-session";
-          }
+          # {
+          #   timeout = 660;
+          #   on-timeout = "loginctl lock-session";
+          # }
           {
             timeout = 900;
             on-timeout = "niri msg action power-off-monitors";
