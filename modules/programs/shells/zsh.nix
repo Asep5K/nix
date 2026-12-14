@@ -9,70 +9,65 @@
     {
       pkgs,
       config,
-      lib,
       ...
     }:
     {
+      home.shell.enableZshIntegration = true;
       programs.zsh = {
         enable = true;
         dotDir = "${config.xdg.configHome}/zsh";
-        #enableGlobalCompInit = false;
         profileExtra = ''
           umask 022
 
           [ -r "$HOME/.profile" ] && emulate sh -c '. $HOME/.profile'
 
         '';
-        initContent = ''
-          if [ -r "${config.programs.zsh.dotDir}/custom.zsh" ]; then
-              source "${config.programs.zsh.dotDir}/custom.zsh"
-          fi
-          [ -f "$ZDOTDIR/.env" ] && . "$ZDOTDIR/.env"
-          zle_highlight=(paste:none)
-        '';
-        envExtra = ''
-          if [[ "$TERM" = "foot" || "$TERMINAL" = "foot" ]]; then
-              autoload  -U add-zsh-hook
-              _foot_osc7() {
-                local PWD="''${PWD// /%20}"
-                printf "\033]7;file://%s%s\033\\" "$HOST" "$PWD"
-              }
-              _foot_osc133() {
-                printf "\033]133;%s\033\\" "$1"
-              }
-              _foot_preexec() {
-                _foot_osc133 C
-              }
-              _foot_precmd() {
-                 _foot_osc133 D
-                _foot_osc133 A
-              }
-              add-zsh-hook chpwd _foot_osc7
-              add-zsh-hook preexec _foot_preexec
-              add-zsh-hook precmd _foot_precmd
-          fi
+        initContent =
+          let
+            footIntegration = pkgs.fetchurl {
+              url = "https://raw.githubusercontent.com/NixOS/nixpkgs/32bf61c51e4c5211c9bf2a00d22548639a16d81e/nixos/modules/programs/foot/zshrc";
+              hash = "sha256-nF/DBE8N7wPkN4VXOljUVn9nbCyio1Wauk+9UAXmwKg=";
+            };
+          in
+          ''
+            . ${footIntegration}
 
-          # disable sort when completing `git checkout`
-          zstyle ':completion:*:git-checkout:*' sort false
-          # # set descriptions format to enable group support
-          zstyle ':completion:*:descriptions' format '[%d]'
-          # # set list-colors to enable filename colorizing
-          zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
-          # # preview directory's content with exa when completing cd
-          zstyle ':fzf-tab:complete:ls:*' fzf-preview 'eza -1 --color=always $realpath'
-          zstyle ':fzf-tab:complete:eza:*' fzf-preview 'eza -1 --color=always $realpath'
-          zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
-          zstyle ':fzf-tab:complete:z:*' fzf-preview 'eza -1 --color=always $realpath'
-          # switch group using `<` and `>`
-          zstyle ':fzf-tab:*' switch-group '<' '>'
+            if [ -r "${config.programs.zsh.dotDir}/custom.zsh" ]; then
+                source "${config.programs.zsh.dotDir}/custom.zsh"
+            fi
+
+            [ -f "$ZDOTDIR/.env" ] && . "$ZDOTDIR/.env"
+
+            zle_highlight+=(paste:none)
+
+            # disable sort when completing `git checkout`
+            zstyle ':completion:*:git-checkout:*' sort false
+            # # set descriptions format to enable group support
+            zstyle ':completion:*:descriptions' format '[%d]'
+            # # set list-colors to enable filename colorizing
+            zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
+            # # preview directory's content with exa when completing cd
+            zstyle ':fzf-tab:complete:ls:*' fzf-preview 'eza -1 --color=always $realpath'
+            zstyle ':fzf-tab:complete:eza:*' fzf-preview 'eza -1 --color=always $realpath'
+            zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
+            zstyle ':fzf-tab:complete:z:*' fzf-preview 'eza -1 --color=always $realpath'
+            # switch group using `<` and `>`
+            zstyle ':fzf-tab:*' switch-group '<' '>'
+
+            # Make zsh know about hosts already accessed by SSH
+            zstyle -e ':completion:*:(ssh|scp|sftp|rsh|rsync):hosts' hosts 'reply=(''${=''${''${(f)"$(cat {/etc/ssh_,~/.ssh/known_}hosts(|2)(N) /dev/null)"}%%[# ]*}//,/ })'
+
+          '';
+        envExtra = ''
+
         '';
         shellAliases = {
           ydl = "yt-dlp";
           btw = "echo i use nixos btw";
-          nrs = "nixos-rebuild switch --flake ~/nixos-dotfiles#nixosbtw --sudo";
-          nrb = "nixos-rebuild build --flake ~/nixos-dotfiles#nixosbtw --sudo";
-          nrt = "nixos-rebuild test --flake ~/nixos-dotfiles#nixosbtw --sudo";
-          nrdb = "nixos-rebuild dry-build --flake ~/nixos-dotfiles#nixosbtw --sudo";
+          nrs = "nixos-rebuild switch --sudo";
+          nrb = "nixos-rebuild build --sudo";
+          nrt = "nixos-rebuild test --sudo";
+          nrdb = "nixos-rebuild dry-build --sudo";
           wlp = "wl-paste";
           wlc = "wl-copy";
           rm = "rm -i";
@@ -123,20 +118,20 @@
           enable = true;
           highlight = "fg=#7f849c,underline";
         };
-        plugins = [
+        plugins = with pkgs; [
           {
             name = "zsh-fzf-tab";
-            src = "${pkgs.zsh-fzf-tab}/share/fzf-tab";
+            src = "${zsh-fzf-tab}/share/fzf-tab";
             file = "fzf-tab.plugin.zsh";
           }
           {
             name = "zsh-autopair";
-            src = "${pkgs.zsh-autopair}/share/zsh/zsh-autopair";
+            src = "${zsh-autopair}/share/zsh/zsh-autopair";
             file = "autopair.zsh";
           }
           {
             name = "zsh-fast-syntax-highlighting";
-            src = "${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting";
+            src = "${zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting";
             file = "fast-syntax-highlighting.plugin.zsh";
           }
         ];
