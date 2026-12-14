@@ -44,7 +44,7 @@ home modules it wants.  Most home modules define the same attribute
         iwd and systemd-resolved; both feed flake.nixosModules.networking
 
     modules/desktop/
-        ly, hyprland, niri, gtk, cursor, xdg, rofi, mako
+        ly, hyprland, niri, xfce, gtk, cursor, xdg, rofi, mako
 
     modules/programs/
         cli tools, shells, terminals, media, dev, and the nvf editor
@@ -55,7 +55,14 @@ home modules it wants.  Most home modules define the same attribute
 
 One nixpkgs input is in use: 26.11.
 
-Desktop: niri with ly as display manager, foot terminal, yazi, zsh.
+Two users are defined.  iuno gets the niri session and the full home
+profile; budi gets the Xfce session and a small profile (no niri, no
+nvf).  ly lists both sessions at login, so the desktop follows whoever
+logs in.  budi starts with the password "changeme"; change it with
+"passwd" after the first switch.
+
+Desktop: niri (iuno) and Xfce (budi), ly as display manager, foot
+terminal, yazi, zsh.
 Editor: Neovim via nvf (modules/programs/editor).
 
 

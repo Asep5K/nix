@@ -9,7 +9,10 @@
       useGlobalPkgs = true;
       useUserPackages = true;
       backupFileExtension = "backup";
-      users.iuno.imports = [ self.homeModules.iuno ];
+      users = {
+        iuno.imports = [ self.homeModules.iuno ];
+        budi.imports = [ self.homeModules.budi ];
+      };
       sharedModules = [
         inputs.nvf.homeModules.default
         {

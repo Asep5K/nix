@@ -1,10 +1,10 @@
 {
-  flake.nixosModules.xfce4 =
+  flake.nixosModules.xfce =
     { pkgs, ... }:
     {
       services.xserver = {
-        enable = false;
-        desktopManager.xfce.enable = false;
+        enable = true;
+        desktopManager.xfce.enable = true;
       };
       environment.xfce.excludePackages = with pkgs; [
         xfce4-weather-plugin

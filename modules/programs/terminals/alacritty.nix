@@ -1,7 +1,6 @@
 {
   flake.homeModules.alacritty = {
     programs.alacritty = {
-      enable = false;
       settings = {
         font = {
           normal = {
