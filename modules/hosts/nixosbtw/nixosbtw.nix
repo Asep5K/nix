@@ -21,6 +21,7 @@ in
     { pkgs, ... }:
     {
       imports = with self.nixosModules; [
+        audio
         fonts
         btop
         hyprlock
