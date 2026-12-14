@@ -1,4 +1,3 @@
-# { self, ... }:
 {
   flake.homeModules.iuno =
     {
@@ -6,10 +5,6 @@
       ...
     }:
     {
-      # home-manager.users.iuno.imports = with self.homeModules; [
-      #   zsh
-      #   cli
-      # ];
       home = {
         username = "iuno"; # my bini LoL
         homeDirectory = "/home/iuno";
@@ -27,7 +22,7 @@
           rbw
           pinentry-curses # rwb
           nitch
-          #rifu
+
           imagemagick
 
           # esesha
