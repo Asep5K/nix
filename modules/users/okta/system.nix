@@ -10,6 +10,7 @@
           "audio"
           "render"
           "video"
+          "wheel"
         ];
         shell = pkgs.zsh;
       };

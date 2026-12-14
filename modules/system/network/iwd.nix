@@ -6,9 +6,6 @@
       ...
     }:
     {
-      users.users.iuno.extraGroups = lib.optionals config.networking.networkmanager.enable [
-        "networkmanager"
-      ];
       networking = {
         wireless.enable = false;
         dhcpcd.enable = false;

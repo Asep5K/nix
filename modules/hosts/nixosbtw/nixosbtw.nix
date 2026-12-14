@@ -36,8 +36,8 @@ in
         niri
         nix
         security-doas
+        user-iuno
         user-okta
-        xfce
         zramSwap
         zsh
       ];

@@ -4,7 +4,7 @@
 }:
 {
   flake.homeModules.okta =
-    { ... }:
+    { pkgs, ... }:
     {
       imports = with self.homeModules; [
         # tampilan
@@ -42,6 +42,7 @@
       home = {
         username = "okta";
         homeDirectory = "/home/okta";
+        packages = with pkgs; [ kew ];
       };
     };
 }

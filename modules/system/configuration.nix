@@ -7,18 +7,6 @@
     {
       time.timeZone = "Asia/Jakarta";
 
-      users.users.iuno = {
-        isNormalUser = true;
-        extraGroups = [
-          "wheel"
-          "video"
-          "render"
-          "pipewire"
-          "audio"
-        ]; # Enable ‘sudo’ for the user.
-        shell = pkgs.zsh;
-      };
-
       environment.systemPackages = with pkgs; [
         wget
         git # lol
