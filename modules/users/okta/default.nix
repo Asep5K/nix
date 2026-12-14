@@ -3,8 +3,8 @@
   ...
 }:
 {
-  flake.homeModules.budi =
-    { pkgs, ... }:
+  flake.homeModules.okta =
+    { ... }:
     {
       imports = with self.homeModules; [
         # tampilan
@@ -40,11 +40,8 @@
       };
 
       home = {
-        username = "budi";
-        homeDirectory = "/home/budi";
-        packages = with pkgs; [
-          mousepad
-        ];
+        username = "okta";
+        homeDirectory = "/home/okta";
       };
     };
 }

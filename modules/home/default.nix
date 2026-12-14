@@ -11,7 +11,7 @@
       backupFileExtension = "backup";
       users = {
         iuno.imports = [ self.homeModules.iuno ];
-        budi.imports = [ self.homeModules.budi ];
+        okta.imports = [ self.homeModules.okta ];
       };
       sharedModules = [
         inputs.nvf.homeModules.default

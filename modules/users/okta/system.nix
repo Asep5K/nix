@@ -1,10 +1,10 @@
 {
-  flake.nixosModules.user-budi =
+  flake.nixosModules.user-okta =
     { pkgs, ... }:
     {
-      users.users.budi = {
+      users.users.okta = {
         isNormalUser = true;
-        description = "budi";
+        description = "okta";
         initialPassword = "changeme";
         extraGroups = [
           "audio"

@@ -56,12 +56,12 @@ home modules it wants.  Most home modules define the same attribute
 One nixpkgs input is in use: 26.11.
 
 Two users are defined.  iuno gets the niri session and the full home
-profile; budi gets the Xfce session and a small profile (no niri, no
+profile; okta gets the Xfce session and a small profile (no niri, no
 nvf).  ly lists both sessions at login, so the desktop follows whoever
-logs in.  budi starts with the password "changeme"; change it with
+logs in.  okta starts with the password "changeme"; change it with
 "passwd" after the first switch.
 
-Desktop: niri (iuno) and Xfce (budi), ly as display manager, foot
+Desktop: niri (iuno) and Xfce (okta), ly as display manager, foot
 terminal, yazi, zsh.
 Editor: Neovim via nvf (modules/programs/editor).
 

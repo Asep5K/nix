@@ -36,7 +36,7 @@ in
         niri
         nix
         security-doas
-        user-budi
+        user-okta
         xfce
         zramSwap
         zsh
