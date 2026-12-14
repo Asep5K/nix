@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-python = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim = {
       languages.python = {
         enable = true;

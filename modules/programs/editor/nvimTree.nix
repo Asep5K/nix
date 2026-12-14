@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvimTree = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim = {
       filetree.nvimTree = {
         enable = true;

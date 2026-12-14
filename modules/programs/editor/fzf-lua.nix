@@ -1,5 +1,5 @@
 {
-  flake.homeModules.fzf-lua = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim = {
       fzf-lua = {
         enable = true;

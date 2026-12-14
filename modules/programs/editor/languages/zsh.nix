@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-zsh = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim = {
       languages.zsh = {
         enable = true;

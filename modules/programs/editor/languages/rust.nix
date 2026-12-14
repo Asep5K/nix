@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-rust = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim = {
       languages.rust = {
         enable = true;

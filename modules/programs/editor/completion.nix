@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-completion = {
+  flake.homeModules.nvf = {
     programs.nvf.settings = {
       vim.autocomplete.blink-cmp = {
         enable = true;

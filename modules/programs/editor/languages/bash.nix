@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-bash = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim = {
       languages.bash = {
         enable = true;

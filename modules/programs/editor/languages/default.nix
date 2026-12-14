@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-languages = {
+  flake.homeModules.nvf = {
     programs.nvf.settings = {
       vim.languages = {
         enableTreesitter = true;

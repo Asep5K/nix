@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-nix = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim = {
       languages.nix = {
         enable = true;

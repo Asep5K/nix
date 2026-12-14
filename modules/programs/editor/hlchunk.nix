@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-hlchunk =
+  flake.homeModules.nvf =
     { pkgs, config, ... }:
     let
       c = config.theme.palette;

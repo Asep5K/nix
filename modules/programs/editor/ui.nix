@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nvf-ui = {
+  flake.homeModules.nvf = {
     # NOTE: Test NOTE
     # BUG: Test BUG
     # HACK: Test HACK

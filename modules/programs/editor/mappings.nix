@@ -1,6 +1,6 @@
 # TODO: todo todo ....
 {
-  flake.homeModules.nvf-mappings = {
+  flake.homeModules.nvf = {
     programs.nvf.settings.vim.keymaps = [
       # {
       #     key = ";";
