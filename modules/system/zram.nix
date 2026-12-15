@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.zramSwap = {
+  flake.nixosModules.zram-swap = {
     zramSwap = {
       enable = true;
       priority = 100;

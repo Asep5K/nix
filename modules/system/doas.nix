@@ -1,6 +1,5 @@
-# Dead code.
 {
-  flake.nixosModules.security-doas =
+  flake.nixosModules.doas =
     {
       pkgs,
       config,

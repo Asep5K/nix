@@ -35,10 +35,10 @@ in
         networking
         niri
         nix
-        security-doas
+        doas
         user-iuno
         user-okta
-        zramSwap
+        zram-swap
         zsh
       ];
 
