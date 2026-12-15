@@ -26,6 +26,16 @@
         enable = true;
         portalPackage = pkgs.xdg-desktop-portal-gtk;
         settings = {
+
+          environment = {
+            OZONE_PLATFORM = "wayland";
+            NIXOS_OZONE_WL = "1";
+            QT_QPA_PLATFORM = "wayland;xcb";
+            QT_QPA_PLATFORMTHEME = "gtk3";
+            QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
+            MOZ_ENABLE_WAYLAND = "1";
+          };
+
           cursor =
             let
               cfg = config.home.pointerCursor;
