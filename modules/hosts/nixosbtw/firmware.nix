@@ -1,7 +1,7 @@
 #  https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 # rubah config disuruh doanload firmware 800 mb sopo sing ra kesuh asu,, mending ambil pretelan nya wae kontol.
 {
-  flake.nixosModules.acer-firmware =
+  flake.nixosModules.firmware =
     {
       pkgs,
       lib,

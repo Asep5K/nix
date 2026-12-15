@@ -21,21 +21,21 @@ in
     { pkgs, ... }:
     {
       imports = with self.nixosModules; [
-        acer-fileSystems
-        acer-firmware
-        acer-hardware
         audio
         boot
         btop
         configuration
         display-manager
+        doas
+        filesystems
+        firmware
         fonts
+        hardware
         home-manager
         neovim
         networking
         niri
         nix
-        doas
         user-iuno
         user-okta
         zram-swap
