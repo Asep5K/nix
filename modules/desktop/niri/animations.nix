@@ -1,11 +1,70 @@
 {
   flake.homeModules.niri = {
     wayland.windowManager.niri.settings.animations = {
-      workspace-switch.spring = {
+
+      workspace-switch.spring._props = {
         damping-ratio = 1.0;
         stiffness = 1000;
         epsilon = 0.0001;
       };
+
+      window-open = {
+        duration-ms = 160;
+        curve = "ease-out-expo";
+      };
+
+      window-close = {
+        duration-ms = 120;
+        curve = "ease-out-quad";
+      };
+
+      horizontal-view-movement.spring._props = {
+        damping-ratio = 1.0;
+        stiffness = 850;
+        epsilon = 0.0001;
+      };
+
+      window-movement.spring._props = {
+        damping-ratio = 1.0;
+        stiffness = 850;
+        epsilon = 0.0001;
+      };
+
+      window-resize.spring._props = {
+        damping-ratio = 1.0;
+        stiffness = 850;
+        epsilon = 0.0001;
+      };
+
+      config-notification-open-close.spring._props = {
+        damping-ratio = 0.8;
+        stiffness = 1000;
+        epsilon = 0.001;
+      };
+
+      exit-confirmation-open-close.spring._props = {
+        damping-ratio = 0.8;
+        stiffness = 600;
+        epsilon = 0.01;
+      };
+
+      screenshot-ui-open = {
+        duration-ms = 150;
+        curve = "ease-out-quad";
+      };
+
+      overview-open-close.spring._props = {
+        damping-ratio = 1.0;
+        stiffness = 850;
+        epsilon = 0.0001;
+      };
+
+      recent-windows-close.spring._props = {
+        damping-ratio = 1.0;
+        stiffness = 800;
+        epsilon = 0.001;
+      };
+
     };
   };
 }
