@@ -21,6 +21,13 @@ the host lists the system modules it wants, and each user lists the
 home modules it wants.  Most home modules define the same attribute
 (flake.homeModules.nvf) and flake-parts merges them into one module.
 
+Names follow the file: modules/<path>.nix exposes
+flake.<class>.<path>, in kebab-case, so zram-swap.nix is
+flake.nixosModules.zram-swap.  Three exceptions are on purpose: a
+folder's default.nix is the module for that folder (programs/cli gives
+cli), and the grouped folders editor/, niri/, and network/ all share
+one attribute (nvf, niri, networking).
+
     flake.nix
         inputs and the flake-parts wiring
 
