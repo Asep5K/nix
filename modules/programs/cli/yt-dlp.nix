@@ -14,7 +14,7 @@
           "temp:/tmp"
         ];
 
-        output = "%(extractor)s/%(title)s.%(ext)s";
+        output = "%(extractor)s/%(uploader)s/%(title)s.%(ext)s";
         no-overwrites = true;
         download-archive = "${config.xdg.configHome}/yt-dlp/archive.txt";
 
