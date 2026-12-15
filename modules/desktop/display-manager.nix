@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.displayManager =
+  flake.nixosModules.display-manager =
     {
       lib,
       pkgs,

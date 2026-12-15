@@ -28,7 +28,7 @@ in
         boot
         btop
         configuration
-        displayManager
+        display-manager
         fonts
         home-manager
         neovim
