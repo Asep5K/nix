@@ -25,8 +25,6 @@
         gpg
         gtk
         hypridle
-        hyprland
-        hyprlock
         jq
         less
         mako
