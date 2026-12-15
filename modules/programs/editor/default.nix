@@ -1,15 +1,4 @@
 {
-  flake.nixosModules.neovim = {
-    programs = {
-      nano.enable = false;
-      neovim = {
-        enable = true;
-        viAlias = true;
-        vimAlias = true;
-        defaultEditor = true;
-      };
-    };
-  };
   flake.homeModules.nvf = { pkgs, lib, ... }: {
     programs.nvf = {
       enable = true;
