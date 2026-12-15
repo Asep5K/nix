@@ -10,7 +10,6 @@
     }:
     {
       imports = with self.homeModules; [
-        alacritty
         aria2
         bat
         catppuccin
@@ -34,7 +33,6 @@
         momoisay
         mpv
         niri
-        niri-binds
         nvf
         opencode
         pointer-cursor
