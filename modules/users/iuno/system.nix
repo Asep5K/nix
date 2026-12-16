@@ -10,17 +10,16 @@
       users.users.iuno = {
         isNormalUser = true;
         description = "iuno";
-        extraGroups =
-          [
-            "wheel" # doas
-            "video"
-            "render"
-            "pipewire"
-            "audio"
-          ]
-          ++ lib.optionals config.networking.networkmanager.enable [
-            "networkmanager"
-          ];
+        extraGroups = [
+          "wheel" # doas
+          "video"
+          "render"
+          "pipewire"
+          "audio"
+        ]
+        ++ lib.optionals config.networking.networkmanager.enable [
+          "networkmanager"
+        ];
         shell = pkgs.zsh;
       };
     };

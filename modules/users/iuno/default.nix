@@ -28,7 +28,7 @@
         jq
         less
         mako
-        momoisay
+        mcpelauncher
         mpv
         niri
         nvf

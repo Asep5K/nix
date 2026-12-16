@@ -23,6 +23,11 @@
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
+
+      perSystem = { pkgs, ... }: {
+        formatter = pkgs.nixfmt-tree;
+      };
+
       imports = [
         home-manager.flakeModules.home-manager
         (import-tree ./modules)
