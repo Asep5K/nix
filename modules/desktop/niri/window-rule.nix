@@ -69,7 +69,7 @@
         {
           window-rule._children = [
             {
-              match._props.app-id = "^(io.mrarm.mcpelauncher-ui-qt|mcpelauncher-client)$";
+              match._props.app-id = "^(io\.mrarm\.(?:mcpelauncher-ui-qt)?|mcpelauncher-client)$";
               open-fullscreen = true;
               opacity = 1.0;
             }
