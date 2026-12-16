@@ -42,8 +42,6 @@ in
         zsh
       ];
 
-      services.flatpak.enable = true;
-
       boot = {
         initrd.kernelModules = [ "i915" ];
         loader.grub = {
