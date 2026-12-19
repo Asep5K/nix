@@ -1,6 +1,6 @@
 { self, inputs, ... }:
 {
-  flake.nixosModules.home-manager = { pkgs, ... }: {
+  flake.nixosModules.home-manager = {
     imports = [
       inputs.home-manager.nixosModules.home-manager
     ];
@@ -13,15 +13,12 @@
         iuno.imports = [ self.homeModules.iuno ];
         okta.imports = [ self.homeModules.okta ];
       };
+
       sharedModules = [
         inputs.nvf.homeModules.default
-        {
-          home = {
-            stateVersion = "26.05";
-            preferXdgDirectories = true;
-            packages = with pkgs; [ procps-ng ];
-          };
-        }
+        inputs.nix-index-database.homeModules.default
+        inputs.asep5k.homeModules.default
+        self.homeModules.base
       ];
     };
   };

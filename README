@@ -23,10 +23,10 @@ home modules it wants.  Most home modules define the same attribute
 
 Names follow the file: modules/<path>.nix exposes
 flake.<class>.<path>, in kebab-case, so zram-swap.nix is
-flake.nixosModules.zram-swap.  Three exceptions are on purpose: a
-folder's default.nix is the module for that folder (programs/cli gives
-cli), and the grouped folders editor/, niri/, and network/ all share
-one attribute (nvf, niri, networking).
+flake.nixosModules.zram-swap.  A folder's default.nix is the module for
+that folder (programs/cli gives cli), and the grouped folders editor/,
+niri/, network/, and shells/zsh/ all share one attribute (nvf, niri,
+networking, zsh).  Files or directories starting with _ are skipped.
 
     flake.nix
         inputs and the flake-parts wiring
@@ -37,21 +37,22 @@ one attribute (nvf, niri, networking).
         hardware.nix (nixos-generate-config), filesystems.nix,
         firmware.nix
 
-    modules/users/iuno/
-        one file per user: identity, packages, and the list of home
-        modules that user imports
+    modules/users/<user>/
+        one directory per user: default.nix for the home profile and
+        its imported home modules, system.nix for the system user
 
     modules/home/
-        home-manager plumbing: shared modules and stateVersion
+        home-manager plumbing and the shared base profile (base.nix)
 
     modules/system/
-        boot, nix settings, zram, audio, doas
+        boot, nix settings, nh, zram, audio, doas
 
     modules/system/network/
         iwd and systemd-resolved; both feed flake.nixosModules.networking
 
     modules/desktop/
-        ly, hyprland, niri, xfce, gtk, cursor, xdg, rofi, mako
+        ly, niri, xfce, gtk, cursor, xdg, rofi, mako, hypridle; files
+        prefixed with _ are parked
 
     modules/programs/
         cli tools, shells, terminals, media, dev, and the nvf editor
@@ -60,16 +61,19 @@ one attribute (nvf, niri, networking).
     modules/themes/
         shared palette
 
-One nixpkgs input is in use: 26.11.
+One nixpkgs input is in use: 26.11.  Other inputs are home-manager,
+nvf, nix-index-database, and asep5k (overlay for extra packages and
+the Acer firmware package).
 
-Two users are defined.  iuno gets the niri session and the full home
-profile; okta gets the Xfce session and a small profile (no niri, no
-nvf).  ly lists both sessions at login, so the desktop follows whoever
-logs in.  okta starts with the password "changeme"; change it with
-"passwd" after the first switch.
+Two users are defined.  iuno gets the full home profile, including
+niri and nvf; okta gets a small profile (alacritty, zsh, no niri, no
+nvf).  The host enables niri system-wide; the Xfce module lives in
+modules/desktop/xfce.nix but is not currently imported by the host.
+ly lists whichever sessions are enabled at login.  okta starts with the
+password "changeme"; change it with "passwd" after the first switch.
 
-Desktop: niri (iuno) and Xfce (okta), ly as display manager, foot
-terminal, yazi, zsh.
+Desktop: niri, ly as display manager, foot terminal for iuno,
+alacritty for okta, yazi, zsh.
 Editor: Neovim via nvf (modules/programs/editor).
 
 

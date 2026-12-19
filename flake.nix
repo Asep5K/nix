@@ -2,7 +2,7 @@
   description = "No description lol.";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst";
     import-tree.url = "github:denful/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
     home-manager = {
@@ -11,6 +11,14 @@
     };
     nvf = {
       url = "github:NotAShelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    asep5k = {
+      url = "github:Asep5K/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

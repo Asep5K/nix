@@ -11,10 +11,26 @@
         enable = true;
         useNautilus = false;
       };
+
       environment.systemPackages = lib.mkIf config.programs.niri.enable [
         pkgs.xwayland-satellite
       ];
+
+      xdg.portal = lib.mkIf config.programs.niri.enable {
+        enable = true;
+
+        extraPortals = lib.mkForce [ pkgs.xdg-desktop-portal-gtk ];
+
+        config.niri = lib.mkForce {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.Access" = "gtk";
+          "org.freedesktop.impl.portal.FileChooser" = "gtk";
+          "org.freedesktop.impl.portal.Notification" = "gtk";
+          "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+        };
+      };
     };
+
   flake.homeModules.niri =
     {
       pkgs,

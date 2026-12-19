@@ -49,6 +49,7 @@
         packages = with pkgs; [
           wl-clipboard # clipboard juga
           eww # bar (foo bar)
+          quickshell # bar/qml shell
           kew # Music player
           # awww # wallpaper daemon
           telegram-desktop # instant mess
@@ -70,11 +71,22 @@
           #  libva-utils
           librewolf
           temurin-jre-bin
+
+          momoisay
+          sklauncher
+          bitchord-desktop-revived
         ];
       };
+
       programs = {
         zoxide.enable = true;
+        nix-index.enable = true;
+        direnv = {
+          enable = true;
+          nix-direnv.enable = true;
+        };
       };
+
       services = {
         awww.enable = true;
         cliphist.enable = true; # clipboward

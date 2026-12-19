@@ -34,6 +34,7 @@ in
         home-manager
         neovim
         networking
+        nh
         niri
         nix
         user-iuno
