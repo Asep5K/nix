@@ -72,7 +72,7 @@
           input = {
 
             keyboard.xkb = {
-              options = "compose:ralt,caps:escape_shifted_capslock,grp:win_space_toggle";
+              options = "compose:ralt,caps:escape_shifted_capslock";
               layout = "us,ru(phonetic)";
             };
 
