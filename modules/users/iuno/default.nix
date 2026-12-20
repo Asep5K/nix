@@ -50,6 +50,7 @@
           nitch
 
           imagemagick
+          mdv
 
           # esesha
           sshfs
