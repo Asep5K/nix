@@ -42,7 +42,8 @@ networking, zsh).  Files or directories starting with _ are skipped.
         its imported home modules, system.nix for the system user
 
     modules/home/
-        home-manager plumbing and the shared base profile (base.nix)
+        home-manager plumbing and the shared base profile (base.nix):
+        common home settings and home modules imported by every user
 
     modules/system/
         boot, nix settings, nh, zram, audio, doas
@@ -59,21 +60,24 @@ networking, zsh).  Files or directories starting with _ are skipped.
         config under editor/
 
     modules/themes/
-        shared palette
+        shared palette (palette.nix: theme.flavor and theme.palette)
 
 One nixpkgs input is in use: 26.11.  Other inputs are home-manager,
-nvf, nix-index-database, and asep5k (overlay for extra packages and
-the Acer firmware package).
+nvf, nix-index-database, catppuccin (theme ports), and asep5k
+(overlay for extra packages and the Acer firmware package).  Shared
+theme flavor lives in theme.flavor (mocha or latte).
 
-Two users are defined.  iuno gets the full home profile, including
-niri and nvf; okta gets a small profile (alacritty, zsh, no niri, no
-nvf).  The host enables niri system-wide; the Xfce module lives in
-modules/desktop/xfce.nix but is not currently imported by the host.
-ly lists whichever sessions are enabled at login.  okta starts with the
-password "changeme"; change it with "passwd" after the first switch.
+Two users are defined.  Both get the base home profile (zsh, nvf,
+CLI basics, theme).  iuno adds niri and the Wayland desktop; okta adds
+alacritty and Xfce.  The host enables both niri and Xfce sessions;
+Xfce packages are installed only in okta's per-user profile, not in
+environment.systemPackages, so iuno's PATH stays free of Xfce tools.
+niri remains the default session; at ly pick Xfce when logging in as
+okta.  okta starts with the password "changeme"; change it with
+"passwd" after the first switch.
 
-Desktop: niri, ly as display manager, foot terminal for iuno,
-alacritty for okta, yazi, zsh.
+Desktop: niri for iuno, Xfce for okta, ly as display manager, foot
+terminal for iuno, alacritty for okta, yazi, zsh.
 Editor: Neovim via nvf (modules/programs/editor).
 
 
@@ -84,9 +88,16 @@ Building
     sudo nixos-rebuild build  --flake .#nixosbtw
     sudo nixos-rebuild switch --flake .#nixosbtw
 
+Or use nh (nrs/nrb/nrt/nrdb are aliases for nh os switch/build/test/
+dry-activate):
+
+    nh os build
+    nh os switch
+
 Flakes only read files tracked by git, so new files must be added
 before building.  Run "build" first; it changes nothing on the system.
 doas is enabled system wide, and sudo is provided by doas-sudo-shim.
+nh clean all runs weekly and keeps recent generations.
 
 
 Updating
