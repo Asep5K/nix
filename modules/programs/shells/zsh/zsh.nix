@@ -51,10 +51,10 @@
       shellAliases = {
         ydl = "yt-dlp";
         btw = "echo i use nixos btw";
-        nrs = "nixos-rebuild switch --sudo";
-        nrb = "nixos-rebuild build --sudo";
-        nrt = "nixos-rebuild test --sudo";
-        nrdb = "nixos-rebuild dry-build --sudo";
+        nrs = "nh os switch";
+        nrb = "nh os build";
+        nrt = "nh os test";
+        nrdb = "nh os dry-activate";
         wlp = "wl-paste";
         wlc = "wl-copy";
         rm = "rm -i";
