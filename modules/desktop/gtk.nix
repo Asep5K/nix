@@ -2,25 +2,19 @@
   flake.homeModules.gtk =
     { pkgs, config, ... }:
     let
-      f = config.theme.flavor;
+      flavor = config.catppuccin.flavor;
+      accent = config.catppuccin.accent;
     in
     {
       gtk = {
         enable = true;
-        colorScheme = "dark"; # or "light";
+        colorScheme = if flavor == "latte" then "light" else "dark";
         theme = {
-          name = "catppuccin-mocha-lavender-standard";
+          name = "catppuccin-${flavor}-${accent}-standard";
           package = pkgs.catppuccin-gtk.override {
-            variant = f;
-            accents = [ "lavender" ];
+            variant = flavor;
+            accents = [ accent ];
             size = "standard";
-          };
-        };
-        iconTheme = {
-          name = "Papirus-Dark";
-          package = pkgs.catppuccin-papirus-folders.override {
-            flavor = f;
-            accent = "lavender";
           };
         };
         font = {
@@ -28,11 +22,6 @@
           size = 10;
           package = pkgs.nerd-fonts.iosevka;
         };
-        # cursorTheme = {
-        #   name = "catppuccin-mocha-lavender-cursors";
-        #   package = pkgs.catppuccin-cursors.mochaLavender;
-        #   size = 16;
-        # };
       };
     };
 }

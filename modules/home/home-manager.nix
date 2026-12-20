@@ -18,6 +18,7 @@
         inputs.nvf.homeModules.default
         inputs.nix-index-database.homeModules.default
         inputs.asep5k.homeModules.default
+        inputs.catppuccin.homeModules.catppuccin
         self.homeModules.base
       ];
     };

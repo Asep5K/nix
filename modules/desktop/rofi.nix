@@ -33,6 +33,7 @@
         theme =
           let
             inherit (config.lib.formats.rasi) mkLiteral;
+            c = config.theme.palette;
           in
           {
             /*
@@ -41,14 +42,14 @@
             */
 
             "*" = {
-              bg0 = mkLiteral "#1e1e2e";
-              bg1 = mkLiteral "#181825";
-              bg2 = mkLiteral "#b4befe";
-              bg3 = mkLiteral "#45475a";
-              fg0 = mkLiteral "#cdd6f4";
+              bg0 = mkLiteral c.base;
+              bg1 = mkLiteral c.mantle;
+              bg2 = mkLiteral c.lavender;
+              bg3 = mkLiteral c.surface1;
+              fg0 = mkLiteral c.text;
               fg1 = mkLiteral "#FFFFFF";
-              fg2 = mkLiteral "#bac2de";
-              fg3 = mkLiteral "#6c7086";
+              fg2 = mkLiteral c.subtext1;
+              fg3 = mkLiteral c.overlay0;
 
               font = "Roboto 12";
               text-color = mkLiteral "@fg0";

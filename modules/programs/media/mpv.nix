@@ -59,14 +59,6 @@
           # Y
           ytdl-format = "bestvideo[vcodec^=avc1]+bestaudio[ext=m4a]/best[vcodec^=avc1]/best";
         };
-        includes = [
-          (toString (
-            pkgs.fetchurl {
-              url = "https://raw.githubusercontent.com/catppuccin/mpv/7cb94023a922b3253b018b6add464846152ab6ea/themes/mocha/mauve.conf";
-              hash = "sha256-t+TotYyovSKFmLJRx8+XagwgQOBLiEGufom5ni0KkrA=";
-            }
-          ))
-        ];
         scripts = with pkgs; [
           mpvScripts.builtins.autoload
           mpvScripts.sponsorblock-minimal

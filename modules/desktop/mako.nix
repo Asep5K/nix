@@ -30,10 +30,6 @@
         text-alignment = "center";
       };
       extraConfig = ''
-        border-color=#cba6f7
-        text-color=#cdd6f4
-        background-color=#1e1e2e
-
         [app-name=wp-vol]
         layer=overlay
         history=0

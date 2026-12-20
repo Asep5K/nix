@@ -11,36 +11,23 @@
     {
       imports = with self.homeModules; [
         aria2
-        bat
-        catppuccin
         cava
-        cli
         dev
-        eza
         fastfetch
         fish
         foot
-        fzf
         git
         gpg
-        gtk
         hypridle
-        jq
-        less
         mako
         mcpelauncher
         mpv
         niri
-        nvf
         opencode
-        pointer-cursor
         rofi
-        starship
         tmux
-        xdg
         yazi
         yt-dlp
-        zsh
       ];
 
       home = {
@@ -78,12 +65,32 @@
         ];
       };
 
+      catppuccin = {
+        cava.enable = true;
+        foot.enable = true;
+        librewolf.enable = true;
+        mako.enable = true;
+        mpv.enable = true;
+        vesktop.enable = true;
+        yazi.enable = true;
+        tmux.enable = true;
+      };
+
       programs = {
         zoxide.enable = true;
         nix-index.enable = true;
         direnv = {
           enable = true;
           nix-direnv.enable = true;
+        };
+      };
+
+      xdg.mimeApps = {
+        enable = true;
+        defaultApplications = {
+          "video/*" = "mpv.desktop";
+          "image/*" = "swayimg.desktop";
+          "text/*" = "nvim.desktop";
         };
       };
 

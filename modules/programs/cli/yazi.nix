@@ -48,55 +48,6 @@
           };
         };
         initLua = "";
-        flavors = {
-          catppuccin-mocha =
-            pkgs.fetchFromGitHub {
-              owner = "yazi-rs";
-              repo = "flavors";
-              rev = "38c08d8eb9ea0d28c8c911a249a08f27ba2151ac";
-              sparseCheckout = [ "catppuccin-mocha.yazi" ];
-              hash = "sha256-KjgOpJMKm9ZWhpsD9ER2NwXT59z3Mq68I4CNRKvJ9M8=";
-            }
-            + "/catppuccin-mocha.yazi";
-        };
-        theme = {
-          flavor = {
-            dark = "catppuccin-mocha";
-            light = "catppuccin-mocha";
-          };
-          git = {
-            modified = {
-              fg = "#f9e2af";
-              bold = true;
-            };
-            deleted = {
-              fg = "#f38ba8";
-              bg = "#2c191e";
-              bold = true;
-            };
-            untracked = {
-              fg = "#94e2d5";
-              bold = true;
-            };
-            staged = {
-              fg = "#a6e3a1";
-              bold = true;
-            };
-            ignored = {
-              fg = "#6c7086";
-              italic = true;
-            };
-            unknown_sign = " ";
-            ignored_sign = "";
-            modified_sign = "";
-            deleted_sign = "";
-            clean_sign = "";
-            untracked_sign = "󰞋";
-            unstaged_sign = "";
-            updated_sign = "󰁯";
-            staged_sign = "";
-          };
-        };
         keymap = {
           mgr.prepend_keymap = [
             {
