@@ -1,0 +1,7 @@
+# statix.toml
+ignore = [
+  ".direnv",
+  "result",
+  # generated oleh nixos-generate-config, jangan diubah tangan
+  "modules/hosts/nixosbtw/hardware.nix",
+]
