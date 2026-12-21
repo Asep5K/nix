@@ -1,18 +1,18 @@
 {
   flake.homeModules.nvf = {
     programs.nvf.settings = {
-      vim.autocomplete.blink-cmp = {
-        enable = true;
-        friendly-snippets.enable = true;
-        sourcePlugins = {
-          ripgrep.enable = true;
-          spell.enable = true;
-        };
-      };
-
-      vim.autopairs.nvim-autopairs.enable = true;
-
       vim = {
+        autocomplete.blink-cmp = {
+          enable = true;
+          friendly-snippets.enable = true;
+          sourcePlugins = {
+            ripgrep.enable = true;
+            spell.enable = true;
+          };
+        };
+
+        autopairs.nvim-autopairs.enable = true;
+
         comments.comment-nvim = {
           enable = true;
           setupOpts.mappings.basic = true;
