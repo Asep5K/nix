@@ -84,8 +84,8 @@
           modernz =
             let
               c = config.theme.palette;
-              text = c.text;
-              mauve = c.mauve;
+              inherit (c) text;
+              inherit (c) mauve;
             in
             {
               # Language and display
