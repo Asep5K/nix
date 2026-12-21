@@ -13,6 +13,9 @@
             ripgrep
             fzf
           ];
+          luaConfigPost = ''
+            vim.api.nvim_set_hl(0, "LineNr", { fg = "#cdd6f4" })
+          '';
           undoFile.enable = true;
           clipboard = {
             enable = true;
