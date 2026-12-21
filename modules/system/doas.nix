@@ -2,19 +2,14 @@
   flake.nixosModules.doas =
     {
       pkgs,
-      config,
       lib,
       ...
     }:
-    let
-      hasDoas = config.security.doas.enable;
-    in
     {
       security = {
-        sudo.enable = !hasDoas;
-        # sudo-rs.enable = true;
+        sudo.enable = lib.mkForce false;
         doas = {
-          enable = lib.mkDefault true;
+          enable = lib.mkForce true;
           extraRules = [
             {
               users = [ "iuno" ];
@@ -24,20 +19,6 @@
           ];
         };
       };
-      environment = lib.mkMerge [
-        (lib.mkIf (!hasDoas) {
-          sessionVariables.SUDO_PROMPT = "Passwd!: ";
-          shellAliases.doas = "sudo";
-        })
-        (lib.mkIf hasDoas {
-          systemPackages = with pkgs; [
-            # (runCommand "doas-as-sudo" { } ''
-            #   mkdir -p $out/bin
-            #   ln -s /run/wrappers/bin/doas $out/bin/sudo
-            # '')
-            doas-sudo-shim
-          ];
-        })
-      ];
+      environment.systemPackages = [ pkgs.doas-sudo-shim ];
     };
 }
