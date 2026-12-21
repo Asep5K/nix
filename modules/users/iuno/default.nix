@@ -23,7 +23,6 @@
         mcpelauncher
         mpv
         niri
-        opencode
         rofi
         tmux
         yazi
@@ -75,11 +74,13 @@
         vesktop.enable = true;
         yazi.enable = true;
         tmux.enable = true;
+        opencode.enable = true;
       };
 
       programs = {
         zoxide.enable = true;
         nix-index.enable = true;
+        opencode.enable = true;
         direnv = {
           enable = true;
           nix-direnv.enable = true;
