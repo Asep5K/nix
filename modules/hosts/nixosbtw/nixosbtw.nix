@@ -5,19 +5,20 @@
 }:
 let
   system = "x86_64-linux";
+  hostName = "nixosbtw";
 in
 {
-  flake.nixosConfigurations.nixosbtw = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.${hostName} = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
     modules = [
       self.nixosModules.nixosbtw
       {
-        networking.hostName = "nixosbtw"; # Define your hostname.
+        networking.hostName = hostName; # Define your hostname.
       }
     ];
   };
 
-  flake.nixosModules.nixosbtw =
+  flake.nixosModules.${hostName} =
     { pkgs, ... }:
     {
       imports = with self.nixosModules; [
