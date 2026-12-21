@@ -5,6 +5,14 @@
         # zsh-autosuggestion
         ZSH_AUTOSUGGEST_USE_ASYNC = "true";
         ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE = 20;
+        # jangan rebind semua widget di tiap precmd (~35ms per prompt)
+        ZSH_AUTOSUGGEST_MANUAL_REBIND = "true";
+
+        # Hindari fork `bindkey | cut` saat source zsh-autopair;
+        # nilai ini default untuk keymap viins (`bindkey -v`).
+        AUTOPAIR_SPC_WIDGET = "self-insert";
+        AUTOPAIR_BKSPC_WIDGET = "vi-backward-delete-char";
+        AUTOPAIR_DELWORD_WIDGET = "vi-backward-kill-word";
       };
 
       # zsh.autosuggestion
