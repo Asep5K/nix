@@ -36,10 +36,16 @@
           opts = {
             tabstop = 2;
             shiftwidth = 2;
-            expandtab = true;
+            expandtab = false;
             list = true;
             cursorline = true;
             cursorlineopt = "screenline";
+            listchars = {
+              tab = "»─";
+              trail = "·";
+              lead = "·";
+              nbsp = "␣";
+            };
           };
         };
       };
