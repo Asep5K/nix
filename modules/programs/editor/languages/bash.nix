@@ -11,10 +11,12 @@
       formatter.conform-nvim = {
         enable = true;
         presets.shfmt.enable = true;
-        setupOpts.formatters_by_ft.sh = [
-          "shfmt"
-          "beautysh"
-        ];
+        /*
+          setupOpts.formatters_by_ft.sh = [
+            "shfmt"
+            "beautysh"
+          ];
+        */
       };
       lsp.presets.bash-language-server.enable = true;
     };
