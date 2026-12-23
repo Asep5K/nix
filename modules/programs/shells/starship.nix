@@ -18,10 +18,9 @@
           "$git_status"
           "[ ](fg:color_bg3 bg:color_bg4)"
           "$c"
-          "$dotnet"
-          "$java"
-          "$kotlin"
-          "$nodejs"
+          "$cpp"
+          "$rust"
+          "$python"
           "[ ](fg:color_bg4 bg:color_bg5)"
           "$cmd_duration"
           "[ ](fg:color_bg5)"
@@ -112,28 +111,24 @@
           symbol = " ";
         };
 
-        dotnet = {
+        cpp = {
+          disabled = false;
           format = "[$symbol]($style)";
-          style = "bg:color_bg4 fg:#1180C3";
-          symbol = " ";
+          style = "bg:color_bg4 fg:#6295CB";
+          symbol = " ";
         };
 
-        java = {
+        python = {
+          disabled = false;
           format = "[$symbol]($style)";
-          style = "bg:color_bg4 fg:#F7901E";
-          symbol = " ";
+          style = "bg:color_bg4 fg:#6295CB";
+          symbol = " ";
         };
-
-        kotlin = {
+        rust = {
+          disabled = false;
           format = "[$symbol]($style)";
-          style = "bg:color_bg4 fg:#C017E4";
-          symbol = " ";
-        };
-
-        nodejs = {
-          style = "bg:color_bg4 fg:#5FA04E";
-          format = "[$symbol($version)]($style)";
-          symbol = " ";
+          style = "bg:color_bg4 fg:#DEA584";
+          symbol = " ";
         };
       };
     };
