@@ -25,31 +25,40 @@
       url = "github:Asep5K/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     inputs@{
       flake-parts,
       home-manager,
       import-tree,
+      git-hooks,
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [ "x86_64-linux" ];
-
-      perSystem = { pkgs, ... }: {
-        formatter = pkgs.nixfmt-tree;
-
-        devShells.default = pkgs.mkShell {
-          packages = with pkgs; [
-            deadnix
-            statix
-          ];
-        };
-      };
-
       imports = [
+        git-hooks.flakeModule
         home-manager.flakeModules.home-manager
         (import-tree ./modules)
       ];
+
+      systems = [ "x86_64-linux" ];
+
+      perSystem = { pkgs, config, ... }: {
+        pre-commit.settings.hooks = {
+          nixfmt.enable = true;
+          deadnix.enable = true;
+          statix.enable = true;
+        };
+
+        devShells.default = pkgs.mkShellNoCC {
+          packages = config.pre-commit.settings.enabledPackages;
+
+          shellHook = config.pre-commit.shellHook;
+        };
+      };
     };
 }
