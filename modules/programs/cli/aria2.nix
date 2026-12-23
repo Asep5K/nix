@@ -14,7 +14,7 @@
         http-accept-gzip = true;
         auto-file-renaming = true;
 
-        save-session = "${config.xdg.stateHome}/aria2";
+        # save-session = "${config.xdg.stateHome}/aria2";
         save-session-interval = 60;
         max-concurrent-downloads = 5;
       };
