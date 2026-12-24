@@ -21,6 +21,7 @@
           "networkmanager"
         ];
         shell = pkgs.zsh;
+        hashedPasswordFile = "/var/lib/secrets/iuno-password";
       };
     };
 }

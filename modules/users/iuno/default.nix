@@ -62,8 +62,7 @@
 
           momoisay
           sklauncher
-          # bitchord-desktop-revived
-          bitchord
+          ytm-rs
         ];
       };
 

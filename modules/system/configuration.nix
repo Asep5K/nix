@@ -5,6 +5,7 @@
       ...
     }:
     {
+      users.mutableUsers = false;
       time.timeZone = "Asia/Jakarta";
 
       environment.systemPackages = with pkgs; [
