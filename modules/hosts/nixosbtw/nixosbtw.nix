@@ -23,7 +23,6 @@ in
     {
       imports = with self.nixosModules; [
         audio
-        boot
         btop
         configuration
         display-manager
@@ -45,7 +44,16 @@ in
       ];
 
       boot = {
+        kernelPackages = pkgs.linuxPackages_zen;
+        tmp = {
+          useZram = true;
+          zramSettings.compression-algorithm = "zstd";
+        };
+
+        kernel.sysctl."vm.swappiness" = 20;
+        extraModprobeConfig = "blacklist b43";
         initrd.kernelModules = [ "i915" ];
+
         loader.grub = {
           enable = true;
           device = "/dev/sdb";
