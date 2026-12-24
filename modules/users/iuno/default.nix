@@ -57,11 +57,13 @@
           # apaaja
           #  libva-utils
           librewolf
+          tor-browser
           temurin-jre-bin
 
           momoisay
           sklauncher
-          bitchord-desktop-revived
+          # bitchord-desktop-revived
+          bitchord
         ];
       };
 
