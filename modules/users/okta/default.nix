@@ -1,30 +1,26 @@
-{
-  self,
-  ...
-}:
-{
+{ self, ... }: {
   flake.homeModules.okta =
     { pkgs, ... }:
     {
       imports = with self.homeModules; [
-        alacritty
+        foot
+        yazi
+        rofi
       ];
 
-      catppuccin.alacritty.enable = true;
-
-      programs = {
-        alacritty.enable = true;
-
-        nvf.settings.vim.clipboard.providers = {
-          wl-copy.enable = false;
-          xclip.enable = true;
-        };
+      catppuccin = {
+        foot.enable = true;
       };
 
+      programs = { };
       home = {
         username = "okta";
         homeDirectory = "/home/okta";
-        packages = with pkgs; [ kew ];
+        packages = with pkgs; [
+          kew
+          librewolf
+          wl-clipboard
+        ];
       };
     };
 }

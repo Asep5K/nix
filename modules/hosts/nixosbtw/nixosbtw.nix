@@ -34,7 +34,6 @@ in
         home-manager
         networking
         nh
-        niri
         nix
         user-iuno
         user-okta

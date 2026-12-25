@@ -5,6 +5,13 @@
       inputs.home-manager.nixosModules.home-manager
     ];
 
+    # NOTE: syarat HM xdg.portal/dconf (useUserPackages)
+    programs.dconf.enable = true;
+    environment.pathsToLink = [
+      "/share/applications"
+      "/share/xdg-desktop-portal"
+    ];
+
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;

@@ -1,48 +1,24 @@
 {
-  flake.nixosModules.niri =
-    {
-      pkgs,
-      lib,
-      config,
-      ...
-    }:
-    {
-      programs.niri = {
-        enable = true;
-        useNautilus = false;
-      };
-
-      environment.systemPackages = lib.mkIf config.programs.niri.enable [
-        pkgs.xwayland-satellite
-      ];
-
-      xdg.portal = lib.mkIf config.programs.niri.enable {
-        enable = true;
-
-        extraPortals = lib.mkForce [ pkgs.xdg-desktop-portal-gtk ];
-
-        config.niri = lib.mkForce {
-          default = [ "gtk" ];
-          "org.freedesktop.impl.portal.Access" = "gtk";
-          "org.freedesktop.impl.portal.FileChooser" = "gtk";
-          "org.freedesktop.impl.portal.Notification" = "gtk";
-          "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
-        };
-      };
-    };
-
   flake.homeModules.niri =
     {
+      lib,
       pkgs,
       config,
       ...
     }:
     {
+      xdg.portal.config.niri = lib.mkForce {
+        default = [ "gtk" ]; # gak butuh screen sharing
+        "org.freedesktop.impl.portal.Access" = "gtk";
+        "org.freedesktop.impl.portal.FileChooser" = "gtk";
+        "org.freedesktop.impl.portal.Notification" = "gtk";
+        "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+      };
+
       wayland.windowManager.niri = {
         enable = true;
         portalPackage = pkgs.xdg-desktop-portal-gtk;
         settings = {
-
           environment = {
             OZONE_PLATFORM = "wayland";
             NIXOS_OZONE_WL = "1";

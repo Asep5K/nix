@@ -9,6 +9,10 @@
       users.mutableUsers = false;
       time.timeZone = "Asia/Jakarta";
 
+      # NOTE: service desktop system-level (sebelumnya ikut programs.niri.enable)
+      security.polkit.enable = true;
+      services.gnome.gnome-keyring.enable = true;
+
       # NOTE: aku ga suka nano, jadi editor default ku ganti jadi neovim
       programs = {
         nano.enable = lib.mkForce false;
