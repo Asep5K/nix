@@ -13,7 +13,7 @@ in
     modules = [
       self.nixosModules.nixosbtw
       {
-        networking.hostName = hostName; # Define your hostname.
+        networking = { inherit hostName; }; # Define your hostname.
       }
     ];
   };
@@ -32,14 +32,12 @@ in
         fonts
         hardware
         home-manager
-        neovim
         networking
         nh
         niri
         nix
         user-iuno
         user-okta
-        zram-swap
         zsh
       ];
 
