@@ -1,9 +1,10 @@
 {
-  flake.homeModules.starship = { lib, ... }: {
+  flake.homeModules.starship = { lib, config, ... }: {
     # Sumber: https://github.com/CoryCharlton/starship-configuration/blob/master/starship.toml
     # Modifikasi: os.symbols cuma NixOS, add_newline = false
     programs.starship = {
       enable = true;
+      configPath = "${config.xdg.configHome}/starship/starship.toml";
       settings = {
         add_newline = false;
         format = lib.concatStrings [
