@@ -1,3 +1,4 @@
+{ self, ... }:
 {
   flake.homeModules.niri =
     {
@@ -7,6 +8,9 @@
       ...
     }:
     {
+      # bar untuk niri
+      imports = [ self.homeModules.ewwbar ];
+
       xdg.portal.config.niri = lib.mkForce {
         default = [ "gtk" ]; # gak butuh screen sharing
         "org.freedesktop.impl.portal.Access" = "gtk";
@@ -19,6 +23,9 @@
         enable = true;
         portalPackage = pkgs.xdg-desktop-portal-gtk;
         settings = {
+          spawn-sh-at-startup = [
+            "eww open bar"
+          ];
           environment = {
             OZONE_PLATFORM = "wayland";
             NIXOS_OZONE_WL = "1";

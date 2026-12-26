@@ -34,7 +34,6 @@
         homeDirectory = "/home/iuno";
         packages = with pkgs; [
           wl-clipboard # clipboard juga
-          eww # bar (foo bar)
           quickshell # bar/qml shell
           kew # Music player
           # awww # wallpaper daemon
