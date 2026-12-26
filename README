@@ -69,19 +69,16 @@ nvf, nix-index-database, catppuccin (theme ports), and asep5k
 (overlay for extra packages and the Acer firmware package).  Shared
 theme flavor lives in theme.flavor (mocha or latte).
 
-Two users are defined.  Both get the base home profile (zsh, nvf,
-CLI basics, theme).  iuno adds niri, the Wayland desktop and its home
-packages; okta adds Hyprland (modules/users/okta/desktop/hyprland.nix),
-foot, yazi, rofi and a smaller package set.  Each WM package and
-config lives in that user's home profile; only session entries
-(services.displayManager.sessionPackages) and shared desktop services
-(dconf, polkit, gnome-keyring, pathsToLink) are system-level.  Both
-session entries appear in ly for either user; pick niri when logging
-in as iuno and Hyprland for okta.  Login passwords come from
-hashedPasswordFile under /var/lib/secrets (users.mutableUsers = false).
+One user is defined, iuno.  It gets the base home profile (zsh, nvf,
+CLI basics, theme) plus niri, the Wayland desktop and its home packages.
+The WM package and config live in iuno's home profile; only the
+session entry (services.displayManager.sessionPackages) and shared
+desktop services (dconf, polkit, gnome-keyring, pathsToLink) are
+system-level.  The niri session entry appears in ly.  Login password
+comes from hashedPasswordFile under /var/lib/secrets
+(users.mutableUsers = false).
 
-Desktop: niri for iuno, Hyprland for okta, ly as display manager, foot
-terminal, yazi, zsh.
+Desktop: niri, ly as display manager, foot terminal, yazi, zsh.
 Editor: Neovim via nvf (modules/programs/editor).
 
 

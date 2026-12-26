@@ -18,7 +18,6 @@
       backupFileExtension = "backup";
       users = {
         iuno.imports = [ self.homeModules.iuno ];
-        okta.imports = [ self.homeModules.okta ];
       };
 
       sharedModules = [
