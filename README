@@ -16,10 +16,11 @@ Layout
 The flake uses the dendritic pattern: flake-parts plus import-tree.
 Every .nix file under modules/ is imported automatically, so a module
 is not added to an import list.  It exposes a flake.nixosModules.* or
-flake.homeModules.* attribute.  Being imported does not mean enabled:
-the host lists the system modules it wants, and each user lists the
-home modules it wants.  Most home modules define the same attribute
-(flake.homeModules.nvf) and flake-parts merges them into one module.
+flake.homeModules.* attribute.  This single-host setup enables every
+flake.nixosModules attribute automatically, so a new system module
+takes effect on nixosbtw immediately.  Home modules stay opt-in: each
+user lists the ones it wants.  Most home modules define the same
+attribute (flake.homeModules.nvf) and flake-parts merges them into one.
 
 Names follow the file: modules/<path>.nix exposes
 flake.<class>.<path>, in kebab-case, so zram-swap.nix is
@@ -32,10 +33,10 @@ networking, zsh).  Files or directories starting with _ are skipped.
         inputs and the flake-parts wiring
 
     modules/hosts/nixosbtw/
-        everything specific to this laptop: nixosbtw.nix (the
-        nixosConfigurations definition and the system module list),
-        hardware.nix (nixos-generate-config), filesystems.nix,
-        firmware.nix
+        everything specific to this laptop: nixosbtw.nix (builds
+        nixosConfigurations.nixosbtw with every self.nixosModules
+        plus inline boot/grub/hardware settings), hardware.nix
+        (nixos-generate-config), filesystems.nix, firmware.nix
 
     modules/users/<user>/
         one directory per user: default.nix for the home profile and
@@ -52,8 +53,9 @@ networking, zsh).  Files or directories starting with _ are skipped.
         iwd and systemd-resolved; both feed flake.nixosModules.networking
 
     modules/desktop/
-        ly, niri, xfce, gtk, cursor, xdg, rofi, mako, hypridle; files
-        prefixed with _ are parked
+        shared desktop plumbing: ly, fonts, gtk, cursor, xdg, rofi,
+        mako, pointer-cursor, hypridle; files prefixed with _ are
+        parked
 
     modules/programs/
         cli tools, shells, terminals, media, dev, and the nvf editor
@@ -68,16 +70,18 @@ nvf, nix-index-database, catppuccin (theme ports), and asep5k
 theme flavor lives in theme.flavor (mocha or latte).
 
 Two users are defined.  Both get the base home profile (zsh, nvf,
-CLI basics, theme).  iuno adds niri and the Wayland desktop; okta adds
-alacritty and Xfce.  The host enables both niri and Xfce sessions;
-Xfce packages are installed only in okta's per-user profile, not in
-environment.systemPackages, so iuno's PATH stays free of Xfce tools.
-niri remains the default session; at ly pick Xfce when logging in as
-okta.  okta starts with the password "changeme"; change it with
-"passwd" after the first switch.
+CLI basics, theme).  iuno adds niri, the Wayland desktop and its home
+packages; okta adds Hyprland (modules/users/okta/desktop/hyprland.nix),
+foot, yazi, rofi and a smaller package set.  Each WM package and
+config lives in that user's home profile; only session entries
+(services.displayManager.sessionPackages) and shared desktop services
+(dconf, polkit, gnome-keyring, pathsToLink) are system-level.  Both
+session entries appear in ly for either user; pick niri when logging
+in as iuno and Hyprland for okta.  Login passwords come from
+hashedPasswordFile under /var/lib/secrets (users.mutableUsers = false).
 
-Desktop: niri for iuno, Xfce for okta, ly as display manager, foot
-terminal for iuno, alacritty for okta, yazi, zsh.
+Desktop: niri for iuno, Hyprland for okta, ly as display manager, foot
+terminal, yazi, zsh.
 Editor: Neovim via nvf (modules/programs/editor).
 
 
