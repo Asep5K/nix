@@ -62,7 +62,6 @@
           temurin-jre-bin
 
           momoisay
-          sklauncher
           ytm-rs
         ];
       };

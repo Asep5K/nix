@@ -3,7 +3,6 @@
   flake.nixosModules.nix = {
     nixpkgs = {
       overlays = [ inputs.asep5k.overlays.default ];
-      config.allowUnfreePackages = [ "sklauncher" ];
     };
 
     nix.settings = {
