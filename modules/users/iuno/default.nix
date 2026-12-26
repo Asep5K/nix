@@ -47,6 +47,7 @@
           rbw
           pinentry-curses # rwb
           nitch
+          opencode
 
           imagemagick
           mdv
@@ -81,7 +82,6 @@
       programs = {
         zoxide.enable = true;
         nix-index.enable = true;
-        opencode.enable = true;
         direnv = {
           enable = true;
           nix-direnv.enable = true;
