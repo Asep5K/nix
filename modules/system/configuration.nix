@@ -22,6 +22,7 @@
           vimAlias = true;
           defaultEditor = true;
         };
+        fuse.enable = true;
       };
 
       environment.systemPackages = with pkgs; [
