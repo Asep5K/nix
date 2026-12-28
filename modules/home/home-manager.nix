@@ -1,4 +1,9 @@
-{ self, inputs, ... }:
+{
+  self,
+  inputs,
+  system,
+  ...
+}:
 {
   flake.nixosModules.home-manager = {
     imports = [
@@ -16,6 +21,7 @@
       useGlobalPkgs = true;
       useUserPackages = true;
       backupFileExtension = "backup";
+      extraSpecialArgs = { inherit self inputs system; };
       users = {
         iuno.imports = [ self.homeModules.iuno ];
       };

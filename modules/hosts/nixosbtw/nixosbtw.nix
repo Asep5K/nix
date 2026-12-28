@@ -10,6 +10,7 @@ in
 {
   flake.nixosConfigurations.${hostName} = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
+    specialArgs = { inherit self inputs; };
     modules = (builtins.attrValues self.nixosModules) ++ [
       (
         { pkgs, ... }:
