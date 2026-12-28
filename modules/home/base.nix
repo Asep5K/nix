@@ -2,6 +2,7 @@
   flake.homeModules.base =
     {
       self,
+      inputs,
       lib,
       pkgs,
       ...
@@ -9,7 +10,6 @@
     {
       imports = with self.homeModules; [
         gtk
-        nvf
         palette
         pointer-cursor
         starship
@@ -87,6 +87,7 @@
           file # iykyk
           exiftool # iykyk
 
+          inputs.my-nvim.packages.${stdenv.hostPlatform.system}.nvim # editor
         ];
       };
 

@@ -91,6 +91,24 @@
         "type": "github"
       }
     },
+    "flake-parts_2": {
+      "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib_2"
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "git-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -163,6 +181,28 @@
         "type": "github"
       }
     },
+    "my-nvim": {
+      "inputs": {
+        "flake-parts": "flake-parts_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nvf": "nvf"
+      },
+      "locked": {
+        "lastModified": 1798384364,
+        "narHash": "sha256-BgHLNC5DUq+iGJtKodQCjtHevlgboH32ld74iGnDolE=",
+        "ref": "refs/heads/main",
+        "rev": "4220fffe99b19dbe0ace8b09ee73aa8d14706471",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://codeberg.org/Asep5K/nvim"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/Asep5K/nvim"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -211,11 +251,27 @@
         "type": "github"
       }
     },
+    "nixpkgs-lib_2": {
+      "locked": {
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
     "nvf": {
       "inputs": {
         "flake-compat": "flake-compat_2",
         "mnw": "mnw",
         "nixpkgs": [
+          "my-nvim",
           "nixpkgs"
         ]
       },
@@ -241,9 +297,9 @@
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "my-nvim": "my-nvim",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs",
-        "nvf": "nvf"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
