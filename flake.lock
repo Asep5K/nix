@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798353844,
-        "narHash": "sha256-TOGFLVM756hs2g/skZCbfSMLRwDFmKaPg3advhvOPNI=",
+        "lastModified": 1798386951,
+        "narHash": "sha256-jnjL3eRCe5lp7uYNrpjDfPgNBDYYxyIYAUAMS1+0VfM=",
         "owner": "Asep5K",
         "repo": "nur-packages",
-        "rev": "db7d7e2b6230e3e2fb88f06405288d4eb64730eb",
+        "rev": "a57d8797ab1785e14d8fbe956d6fda6609c9a60c",
         "type": "github"
       },
       "original": {
