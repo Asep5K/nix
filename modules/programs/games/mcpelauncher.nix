@@ -6,7 +6,7 @@
         # https://github.com/minecraft-linux/mcpelauncher-manifest/issues/2034#issuecomment-5849317533
         patches = (oldAttrs.patches or [ ]) ++ [
           (pkgs.writeText "fix-gameactivity-textinput.patch" ''
-            diff --git a/mcpelauncher-client/src/jni/jni_support.cpp b/src/jni/jni_support.cpp
+            diff --git a/mcpelauncher-client/src/jni/jni_support.cpp b/mcpelauncher-client/src/jni/jni_support.cpp
             --- a/mcpelauncher-client/src/jni/jni_support.cpp
             +++ b/mcpelauncher-client/src/jni/jni_support.cpp
             @@ -327,18 +327,22 @@ void JniSupport::startGame(ANativeActivity_createFunc* activityOnCreate, void* g
@@ -36,7 +36,7 @@
                          if (state && (*state->text != textInput.getText() || state->selectionEnd != textInput.getCursorPosition() || state->selectionStart != textInput.getCopyPosition())) {
                              *state->text = textInput.getText();
                              state->selectionEnd = textInput.getCursorPosition();
-            diff --git a/mcpelauncher-client/jni/main_activity.h b/src/jni/main_activity.h
+            diff --git a/mcpelauncher-client/src/jni/main_activity.h b/mcpelauncher-client/src/jni/main_activity.h
             --- a/mcpelauncher-client/src/jni/main_activity.h
             +++ b/mcpelauncher-client/src/jni/main_activity.h
             @@ -73,7 +73,7 @@ public:
