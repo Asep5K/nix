@@ -3,7 +3,6 @@
     imports = with self.homeModules; [
       aria2
       cava
-      dev
       fastfetch
       fish
       foot
