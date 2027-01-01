@@ -7,17 +7,12 @@
         maple-mono.NF # Maple Mono
         noto-fonts-color-emoji
         monocraft
-        nerd-fonts.iosevka
       ];
       enableDefaultPackages = true;
 
       # Fontconfig
       fontconfig = {
         enable = true;
-        hinting = {
-          enable = true;
-          style = "full";
-        };
         defaultFonts = {
           serif = [
             "Noto Serif"
@@ -30,9 +25,10 @@
             "Noto Sans CJK JP"
           ];
           monospace = [
-            "JetBrains Mono NF"
+            "JetBrainsMono Nerd Font Mono Propo"
             "Noto Sans Mono"
             "Noto Sans Mono CJK JP"
+            "DejaVu Sans Mono"
           ];
           emoji = [
             "Noto Color Emoji"

@@ -18,9 +18,8 @@
           };
         };
         font = {
-          name = "Iosevka Nerd Font";
+          name = "JetBrainsMono Nerd Font Propo";
           size = 10;
-          package = pkgs.nerd-fonts.iosevka;
         };
       };
     };
