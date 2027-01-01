@@ -190,11 +190,11 @@
         "nvf": "nvf"
       },
       "locked": {
-        "lastModified": 1798649547,
-        "narHash": "sha256-Ue5FmqGRGxd002zuu5pnVyx0WEi2RMn05cssk020kwI=",
+        "lastModified": 1798810948,
+        "narHash": "sha256-wgXTprbK0zM7gWab/EIj39bPsCG0Rq2Fa91vY/ONOyc=",
         "ref": "refs/heads/main",
-        "rev": "d24a71c02c0cf8df631de38dcc38e1054dafe9ae",
-        "revCount": 4,
+        "rev": "a1788837a9b70fff5d99c51546bcc422da77b0c7",
+        "revCount": 5,
         "type": "git",
         "url": "https://codeberg.org/Asep5K/nvim"
       },
